@@ -1,4 +1,5 @@
-import { projects, experiences, caseStudies } from '../data';
+import { experiences, caseStudies } from '../data';
+import { getProjectsWithSlugs } from './projects';
 
 /**
  * INTERNAL: Calculate accurate months between two dates
@@ -75,7 +76,7 @@ export const getPortfolioStats = () => {
     return {
         experienceYears: totalExperience.years, // e.g. 2 for "02+ Years"
         experienceLabel: formatDuration(totalExperience),
-        projectsCount: projects.length,
+        projectsCount: getProjectsWithSlugs().length,
         caseStudiesCount: caseStudies.length
     };
 };

@@ -12,7 +12,7 @@ export default function CaseStudiesPage() {
     return (
         <section className="container page-top">
             <Reveal className="section-head">
-                <span className="eyebrow">Deep dives</span>
+                <span className="eyebrow">Research / Case studies</span>
                 <h1 className="display">
                     Case studies
                 </h1>

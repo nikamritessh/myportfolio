@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 /**
@@ -9,6 +9,10 @@ import Image from 'next/image';
  */
 export default function SmartImage({ src, alt, monogram, priority = false, sizes, className = '', fit = 'cover' }) {
     const [failed, setFailed] = useState(false);
+
+    useEffect(() => {
+        setFailed(false);
+    }, [src]);
 
     if (failed || !src) {
         return (
@@ -20,6 +24,7 @@ export default function SmartImage({ src, alt, monogram, priority = false, sizes
 
     return (
         <Image
+            key={src}
             src={src}
             alt={alt}
             fill

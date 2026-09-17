@@ -1,0 +1,173 @@
+{
+  "branding": {
+    "colorScheme": "dark",
+    "fonts": [
+      {
+        "family": "Dennis Sans",
+        "role": "unknown"
+      }
+    ],
+    "colors": {
+      "primary": "#455CE9",
+      "secondary": "#FFFF00",
+      "accent": "#455CE9",
+      "background": "#1C1D20",
+      "textPrimary": "#999D9E",
+      "link": "#334BD3"
+    },
+    "typography": {
+      "fontFamilies": {
+        "primary": "Dennis Sans",
+        "heading": "Dennis Sans"
+      },
+      "fontStacks": {
+        "heading": [
+          "Dennis Sans",
+          "sans-serif"
+        ],
+        "body": [
+          "Dennis Sans",
+          "sans-serif"
+        ],
+        "paragraph": [
+          "Dennis Sans",
+          "sans-serif"
+        ]
+      },
+      "fontSizes": {
+        "h1": "288px",
+        "h2": "64.125px",
+        "body": "0px"
+      }
+    },
+    "spacing": {
+      "baseUnit": 4,
+      "borderRadius": "0px"
+    },
+    "components": {
+      "buttonPrimary": {
+        "background": "#455CE9",
+        "textColor": "#1C1D20",
+        "borderRadius": "0px",
+        "borderRadiusCorners": {
+          "topLeft": "0px",
+          "topRight": "0px",
+          "bottomRight": "0px",
+          "bottomLeft": "0px"
+        },
+        "shadow": "none"
+      },
+      "buttonSecondary": {
+        "background": "#999D9E",
+        "textColor": "#FFFFFF",
+        "borderRadius": "0px",
+        "borderRadiusCorners": {
+          "topLeft": "0px",
+          "topRight": "0px",
+          "bottomRight": "0px",
+          "bottomLeft": "0px"
+        },
+        "shadow": "none"
+      }
+    },
+    "images": {
+      "logo": "data:image/svg+xml;utf8,%3Csvg%20width%3D%22300px%22%20height%3D%22121px%22%20viewBox%3D%220%200%20300%20121%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20data-fc-idx%3D%220%22%3E%0A%20%20%20%20%3Ctitle%3ECombined%20Shape%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Page-1%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%20style%3D%22fill%3A%20none%20!important%3B%20stroke%3A%20none%20!important%3B%20stroke-width%3A%201px%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Artboard%22%20transform%3D%22translate(0.000000%2C%20-366.000000)%22%20fill%3D%22%231C1D20%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Group%22%20transform%3D%22translate(149.816828%2C%20426.633657)%20rotate(90.000000)%20translate(-149.816828%2C%20-426.633657)%20translate(89.816828%2C%20276.816828)%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Hanger%22%20transform%3D%22translate(60.000000%2C%20149.816828)%20rotate(-90.000000)%20translate(-60.000000%2C%20-149.816828)%20translate(-89.816828%2C%2089.816828)%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M239.633657%2C0%20C272.770742%2C1.0182436e-15%20299.633657%2C26.862915%20299.633657%2C60%20C299.633657%2C93.137085%20272.770742%2C120%20239.633657%2C120%20L0%2C120%20L0%2C0%20L239.633657%2C0%20Z%20M239.633657%2C18.7755102%20C216.866%2C18.7755102%20198.409167%2C37.232343%20198.409167%2C60%20C198.409167%2C82.767657%20216.866%2C101.22449%20239.633657%2C101.22449%20C262.401314%2C101.22449%20280.858147%2C82.767657%20280.858147%2C60%20C280.858147%2C37.232343%20262.401314%2C18.7755102%20239.633657%2C18.7755102%20Z%22%20id%3D%22Combined-Shape%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E",
+      "favicon": null,
+      "ogImage": "https://dennissnellenberg.com/media/site/89d468b455-1646837228/meta-image-dennis-snellenberg-860x540-crop-q72.jpg",
+      "logoAlt": "Combined Shape"
+    },
+    "__llm_logo_reasoning": {
+      "selectedIndex": 1,
+      "reasoning": "Selected #1 because it is a visible, medium-sized logo located in the header area, which aligns with the brand 'Dennis Snellenberg'. It is the most logo-like candidate available.",
+      "confidence": 0.8,
+      "source": "llm"
+    },
+    "__llm_button_reasoning": {
+      "primary": {
+        "index": 0,
+        "text": "Get in touch",
+        "reasoning": "Button #0 is selected as the primary CTA because it uses the vibrant brand color #455CE9, which is consistent with the primary brand color. The text 'Get in touch' is action-oriented, making it a strong candidate for the primary call-to-action."
+      },
+      "secondary": {
+        "index": 5,
+        "text": "Contact",
+        "reasoning": "Button #5 is selected as the secondary CTA because it has a different background color (#999D9E) compared to the primary button. The text 'Contact' supports the primary action and is suitable for a secondary button."
+      },
+      "confidence": 0.95
+    },
+    "personality": {
+      "tone": "modern",
+      "energy": "medium",
+      "targetAudience": "design and development professionals"
+    },
+    "designSystem": {
+      "framework": "custom",
+      "componentLibrary": ""
+    },
+    "confidence": {
+      "buttons": 0.95,
+      "colors": 0.9,
+      "overall": 0.925
+    },
+    "__llm_metadata": {
+      "logoSelection": {
+        "llmCalled": true,
+        "llmSucceeded": true,
+        "finalSource": "llm",
+        "rawLogoSelection": {
+          "selectedLogoIndex": 1,
+          "selectedLogoReasoning": "Selected #1 because it is a visible, medium-sized logo located in the header area, which aligns with the brand 'Dennis Snellenberg'. It is the most logo-like candidate available.",
+          "confidence": 0.8
+        }
+      },
+      "buttonClassification": {
+        "llmCalled": true,
+        "llmSucceeded": true
+      }
+    },
+    "brandName": "Dennis Snellenberg",
+    "logo": "data:image/svg+xml;utf8,%3Csvg%20width%3D%22300px%22%20height%3D%22121px%22%20viewBox%3D%220%200%20300%20121%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20data-fc-idx%3D%220%22%3E%0A%20%20%20%20%3Ctitle%3ECombined%20Shape%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Page-1%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%20style%3D%22fill%3A%20none%20!important%3B%20stroke%3A%20none%20!important%3B%20stroke-width%3A%201px%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Artboard%22%20transform%3D%22translate(0.000000%2C%20-366.000000)%22%20fill%3D%22%231C1D20%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Group%22%20transform%3D%22translate(149.816828%2C%20426.633657)%20rotate(90.000000)%20translate(-149.816828%2C%20-426.633657)%20translate(89.816828%2C%20276.816828)%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Hanger%22%20transform%3D%22translate(60.000000%2C%20149.816828)%20rotate(-90.000000)%20translate(-60.000000%2C%20-149.816828)%20translate(-89.816828%2C%2089.816828)%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M239.633657%2C0%20C272.770742%2C1.0182436e-15%20299.633657%2C26.862915%20299.633657%2C60%20C299.633657%2C93.137085%20272.770742%2C120%20239.633657%2C120%20L0%2C120%20L0%2C0%20L239.633657%2C0%20Z%20M239.633657%2C18.7755102%20C216.866%2C18.7755102%20198.409167%2C37.232343%20198.409167%2C60%20C198.409167%2C82.767657%20216.866%2C101.22449%20239.633657%2C101.22449%20C262.401314%2C101.22449%20280.858147%2C82.767657%20280.858147%2C60%20C280.858147%2C37.232343%20262.401314%2C18.7755102%20239.633657%2C18.7755102%20Z%22%20id%3D%22Combined-Shape%22%20style%3D%22fill%3A%20rgb(28%2C%2029%2C%2032)%20!important%3B%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E"
+  },
+  "metadata": {
+    "ogSiteName": "Dennis Snellenberg",
+    "ogTitle": "Dennis Snellenberg • Freelance Designer & Developer",
+    "og:description": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
+    "og:site_name": "Dennis Snellenberg",
+    "google": "notranslate",
+    "ogLocale": "en",
+    "og:image": "https://dennissnellenberg.com/media/site/89d468b455-1646837228/meta-image-dennis-snellenberg-860x540-crop-q72.jpg",
+    "og:type": "website",
+    "twitter:description": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
+    "language": "en",
+    "og:title": "Dennis Snellenberg • Freelance Designer & Developer",
+    "twitter:image": "https://dennissnellenberg.com/media/site/89d468b455-1646837228/meta-image-dennis-snellenberg-860x540-crop-q72.jpg",
+    "title": "Dennis Snellenberg • Freelance Designer & Developer",
+    "description": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
+    "og:locale": [
+      "en",
+      "en"
+    ],
+    "ogImage": "https://dennissnellenberg.com/media/site/89d468b455-1646837228/meta-image-dennis-snellenberg-860x540-crop-q72.jpg",
+    "twitter:title": "Dennis Snellenberg • Freelance Designer & Developer",
+    "twitter:card": "summary_large_image",
+    "viewport": "width=device-width, initial-scale=1, maximum-scale=1",
+    "ogDescription": "Helping brands thrive in the digital world. Located in The Netherlands. Delivering tailor-made digital designs and building interactive websites from scratch. © Code by Dennis",
+    "scrapeId": "01a0ae0d-e7ef-771d-ac5c-b13fe3ec331f",
+    "sourceURL": "https://dennissnellenberg.com/",
+    "url": "https://dennissnellenberg.com/",
+    "statusCode": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "timezone": "America/New_York",
+    "proxyUsed": "basic",
+    "indexId": "2275ec98-b3da-4647-850b-4f3f759567e3",
+    "creditsUsed": 1,
+    "concurrencyLimited": false
+  },
+  "images": [
+    "https://dennissnellenberg.com/media/pages/work/fabric/ac07564a5f-1688453092/thumbnail-fabric-darkgray-810x810-crop-q72.jpg",
+    "https://dennissnellenberg.com/media/pages/work/the-damai/b511d32d21-1710452224/thumbnail-thedamai-v2-810x810-crop-q72.jpg",
+    "https://dennissnellenberg.com/assets/img/DSC07033.jpg",
+    "https://dennissnellenberg.com/media/pages/work/aanstekelijk/441187fb44-1687423090/thumbnail-aanstekelijk-810x810-crop-q72.jpg",
+    "https://dennissnellenberg.com/media/pages/work/twice/0ab7e43954-1710404752/thumbnail-twice-810x810-crop-q72.jpg"
+  ]
+}

@@ -4,11 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, FileText } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
-import { site } from '../data/site';
 
 const navItems = [
-    { path: '/', label: 'Home' },
     { path: '/projects', label: 'Projects' },
     { path: '/experience', label: 'Experience' },
     { path: '/skills', label: 'Skills' },
@@ -26,19 +23,14 @@ const Navbar = () => {
     useEffect(() => {
         const onScroll = () => {
             const y = window.scrollY;
-            const isMobile = window.matchMedia('(max-width: 900px)').matches;
 
             setScrolled(y > 64);
 
-            if (isMobile) {
-                if (y <= 24) {
-                    setHidden(false);
-                } else if (y > lastScrollY.current + 6) {
-                    setHidden(true);
-                } else if (y < lastScrollY.current - 6) {
-                    setHidden(false);
-                }
-            } else {
+            if (y <= 24) {
+                setHidden(false);
+            } else if (y > lastScrollY.current + 8) {
+                setHidden(true);
+            } else if (y < lastScrollY.current - 8) {
                 setHidden(false);
             }
 
@@ -78,8 +70,7 @@ const Navbar = () => {
         <header className={`nav-wrap ${scrolled ? 'scrolled' : ''} ${hidden && !open ? 'nav-hidden' : ''} ${open ? 'menu-open' : ''}`}>
             <nav className="nav" aria-label="Primary">
                 <Link href="/" className="nav-logo" aria-label="Home">
-                    <span className="nav-logo-mark">RN</span>
-                    <span className="nav-logo-text">{site.name}</span>
+                    <span className="nav-logo-text">Ritesh Nikam</span>
                 </Link>
 
                 <div className="nav-links" role="navigation">
@@ -95,15 +86,12 @@ const Navbar = () => {
                 </div>
 
                 <div className="nav-actions">
-                    <a
-                        href={site.resumePdf}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary btn-sm nav-resume"
+                    <Link
+                        href="/resume"
+                        className={`btn btn-primary btn-sm nav-resume ${isActive('/resume') ? 'is-active' : ''}`}
                     >
                         <FileText size={15} /> Resume
-                    </a>
-                    <ThemeToggle />
+                    </Link>
                     <button
                         type="button"
                         className={`nav-menu-btn ${open ? 'is-open' : ''}`}
@@ -149,14 +137,9 @@ const Navbar = () => {
                         ))}
                     </nav>
                     <div className="mobile-nav-foot">
-                        <a
-                            href={site.resumePdf}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={closeMenu}
-                        >
-                            <FileText size={14} /> Resume PDF
-                        </a>
+                        <Link href="/resume" onClick={closeMenu}>
+                            <FileText size={14} /> Resume
+                        </Link>
                     </div>
                 </div>
             </div>

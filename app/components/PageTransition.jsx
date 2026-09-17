@@ -41,8 +41,8 @@ export default function PageTransition({ children }) {
 
     const isRevisit = visited.current.has(pathname);
     const shouldAnimate = !reduceMotion && !isRevisit;
-    const duration = isMobile ? 1 : 1.15;
-    const offsetY = isMobile ? 18 : 28;
+    const duration = isMobile ? 0.35 : 0.4;
+    const offsetY = isMobile ? 8 : 12;
     const enterMs = Math.round(duration * 1000) + 120;
 
     useLayoutEffect(() => {

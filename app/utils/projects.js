@@ -8,8 +8,11 @@ export const slugify = (str) =>
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '');
 
-export const getProjectsWithSlugs = () =>
+export const getAllProjects = () =>
     projects.map((p) => ({ ...p, slug: slugify(p.title) }));
+
+export const getProjectsWithSlugs = () =>
+    getAllProjects().filter((p) => p.listed !== false);
 
 export const getProjectBySlug = (slug) => {
     const all = getProjectsWithSlugs();

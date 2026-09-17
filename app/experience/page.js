@@ -22,7 +22,7 @@ export default function ExperiencePage() {
     return (
         <section className="container-narrow page-top">
             <Reveal className="section-head">
-                <span className="eyebrow">Career</span>
+                <span className="eyebrow">Career / Timeline</span>
                 <h1 className="display">
                     Experience
                 </h1>

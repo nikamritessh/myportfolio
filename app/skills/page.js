@@ -7,16 +7,16 @@ export const metadata = {
 };
 
 const levels = [
-    { level: 'Expert', color: 'var(--color-accent)', desc: 'Daily-driver tools I use to ship production systems.' },
-    { level: 'Advanced', color: 'var(--color-success)', desc: 'Comfortable building and debugging complex features.' },
-    { level: 'Intermediate', color: '#F59E0B', desc: 'Working knowledge applied across real projects.' },
+    { level: 'Expert', color: '#1a1612', desc: 'Daily-driver tools I use to ship production systems.' },
+    { level: 'Advanced', color: '#5e574d', desc: 'Comfortable building and debugging complex features.' },
+    { level: 'Intermediate', color: '#8a8276', desc: 'Working knowledge applied across real projects.' },
 ];
 
 export default function SkillsPage() {
     return (
         <section className="container page-top">
             <Reveal className="section-head">
-                <span className="eyebrow">Capabilities</span>
+                <span className="eyebrow">Capabilities / Stack</span>
                 <h1 className="display">
                     Skills &amp; technologies
                 </h1>

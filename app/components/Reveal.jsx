@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { usePageEntering } from './PageTransition';
 
 const variants = {
-    hidden: { opacity: 1, y: 14 },
+    hidden: { opacity: 0, y: 18 },
     show: { opacity: 1, y: 0 },
 };
 

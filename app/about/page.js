@@ -51,7 +51,7 @@ export default function AboutPage() {
                     </Reveal>
 
                     <Reveal delay={0.05}>
-                        <span className="eyebrow">About me</span>
+                        <span className="eyebrow">Profile / About</span>
                         <h1 className="display">
                             I build AI products, not just websites.
                         </h1>
@@ -77,14 +77,9 @@ export default function AboutPage() {
                             </p>
                         </div>
                         <div className="hero-cta mt-section-sm">
-                            <a
-                                href={site.resumePdf}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-primary"
-                            >
+                            <Link href="/resume" className="btn btn-primary">
                                 <FileText size={16} /> View Resume
-                            </a>
+                            </Link>
                             <Link href="/contact" className="btn btn-secondary">
                                 Hire Me <ArrowRight className="arrow" size={16} />
                             </Link>

@@ -1,6 +1,15 @@
-import { readFileSync } from 'fs';
-import { join } from 'path';
-import DownloadResumeButton from './DownloadResumeButton';
+import {
+  Award,
+  ExternalLink,
+  Github,
+  Globe,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react';
+import ResumeActions from './ResumeActions';
+import { parseResume } from './parseCv';
 
 export const metadata = {
   title: 'Resume',
@@ -8,261 +17,281 @@ export const metadata = {
     'Resume of Ritesh Nikam — Software Engineer, Full Stack Developer, AI & 3D Web Development.',
 };
 
-function loadCvTex() {
-  return readFileSync(join(process.cwd(), 'cv.tex'), 'utf8')
-    .replace(/\\%/g, '\u0000PERCENT\u0000')
-    .replace(/%[^\n]*/g, '')
-    .replace(/\u0000PERCENT\u0000/g, '\\%');
-}
+const CONTACT_ICONS = {
+  location: MapPin,
+  phone: Phone,
+  email: Mail,
+  linkedin: Linkedin,
+  github: Github,
+  web: Globe,
+};
 
-function unescapeTex(text) {
-  return String(text)
-    .replace(/\\&/g, '&')
-    .replace(/\\%/g, '%')
-    .replace(/\\_/g, '_')
-    .replace(/\\#/g, '#')
-    .replace(/\\\{/g, '{')
-    .replace(/\\\}/g, '}')
-    .replace(/\\textbar\{\}/g, '|')
-    .replace(/\\textbar/g, '|')
-    .replace(/--/g, '–')
-    .replace(/~/g, ' ');
-}
-
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function takeArgs(src, start, count) {
-  const args = [];
-  let i = start;
-  for (let n = 0; n < count; n += 1) {
-    while (i < src.length && /\s/.test(src[i])) i += 1;
-    if (src[i] !== '{') return null;
-    let depth = 0;
-    let j = i;
-    for (; j < src.length; j += 1) {
-      if (src[j] === '{') depth += 1;
-      else if (src[j] === '}') {
-        depth -= 1;
-        if (depth === 0) {
-          args.push(src.slice(i + 1, j));
-          i = j + 1;
-          break;
-        }
-      }
+function Inline({ parts }) {
+  return (parts || []).map((part, index) => {
+    if (part.type === 'strong') {
+      return <strong key={index}>{part.text}</strong>;
     }
-    if (depth !== 0) return null;
-  }
-  return { args, end: i };
-}
-
-function inlineHtml(raw) {
-  let text = unescapeTex(raw);
-  text = text.replace(/\\href\{([^}]+)\}\{([^}]*)\}/g, (_, href, label) => {
-    const url = href.replace(/\\&/g, '&');
-    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(unescapeTex(label))}</a>`;
-  });
-  text = text.replace(/\\textbf\{([^}]*)\}/g, (_, inner) => `<strong>${escapeHtml(unescapeTex(inner))}</strong>`);
-  text = text.replace(/\\textit\{([^}]*)\}/g, (_, inner) => `<em>${escapeHtml(unescapeTex(inner))}</em>`);
-  text = text.replace(/\\emph\{([^}]*)\}/g, (_, inner) => `<em>${escapeHtml(unescapeTex(inner))}</em>`);
-  text = text.replace(/\\mbox\{([^}]*)\}/g, (_, inner) => escapeHtml(unescapeTex(inner)));
-  text = text.replace(/\\(?:small|footnotesize|normalsize|LARGE|bfseries)/g, '');
-  text = text.replace(/\\color\{[^}]+\}/g, '');
-  text = text.replace(/\\vspace\{[^}]+\}/g, '');
-  text = text.replace(/\\\\(?:\[[^\]]*\])?/g, '<br />');
-  text = text.replace(/\\[a-zA-Z]+\*?(\[[^\]]*\])?/g, '');
-  text = text.replace(/[{}]/g, '');
-  return text.trim();
-}
-
-function documentBody(tex) {
-  const start = tex.indexOf('\\begin{document}');
-  const end = tex.indexOf('\\end{document}');
-  return tex.slice(start + '\\begin{document}'.length, end);
-}
-
-function headerHtml(body) {
-  const center = body.match(/\\begin\{center\}([\s\S]*?)\\end\{center\}/);
-  if (!center) return '';
-  const lines = center[1]
-    .split(/\\\\(?:\[[^\]]*\])?/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-  const name = inlineHtml(lines[0] || '').replace(/<[^>]+>/g, '');
-  const tagline = inlineHtml(lines[1] || '');
-  const meta = lines
-    .slice(2)
-    .map((line) => `<p class="cv-meta">${inlineHtml(line)}</p>`)
-    .join('');
-  return `
-    <header class="cv-header">
-      <h1 class="cv-name">${escapeHtml(name)}</h1>
-      <p class="cv-tagline">${tagline}</p>
-      ${meta}
-    </header>
-  `;
-}
-
-function eachCommand(raw, command, argCount, fn) {
-  let i = 0;
-  const needle = `\\${command}`;
-  while (i < raw.length) {
-    const idx = raw.indexOf(needle, i);
-    if (idx === -1) break;
-    const after = raw[idx + needle.length];
-    if (after && /[A-Za-z]/.test(after)) {
-      i = idx + needle.length;
-      continue;
+    if (part.type === 'em') {
+      return <em key={index}>{part.text}</em>;
     }
-    const taken = takeArgs(raw, idx + needle.length, argCount);
-    if (!taken) break;
-    fn(taken.args, taken.end);
-    i = taken.end;
-  }
-}
-
-function bulletsHtml(raw) {
-  const items = [];
-  eachCommand(raw, 'resumeItem', 1, ([item]) => {
-    items.push(`<li>${inlineHtml(item)}</li>`);
+    if (part.type === 'link') {
+      return (
+        <a key={index} href={part.href} target="_blank" rel="noopener noreferrer">
+          {part.text}
+          <ExternalLink size={11} className="resume-ext" />
+        </a>
+      );
+    }
+    return <span key={index}>{part.text}</span>;
   });
-  return items.length ? `<ul class="cv-bullets">${items.join('')}</ul>` : '';
 }
 
-function skillsHtml(raw) {
-  const items = [];
-  eachCommand(raw, 'resumeSkillLine', 2, ([label, value]) => {
-    items.push(
-      `<li><strong>${escapeHtml(unescapeTex(label))}:</strong> ${escapeHtml(unescapeTex(value))}</li>`,
+function SectionTitle({ children, id }) {
+  return (
+    <h2 className="resume-kicker" id={id}>
+      {children}
+    </h2>
+  );
+}
+
+function ContactRow({ contact }) {
+  const Icon = CONTACT_ICONS[contact.kind] || Globe;
+  const content = (
+    <>
+      <Icon size={14} />
+      <span>{contact.label}</span>
+    </>
+  );
+
+  if (contact.href) {
+    const external = contact.href.startsWith('http');
+    return (
+      <a
+        className="resume-contact"
+        href={contact.href}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+      >
+        {content}
+      </a>
     );
-  });
-  return `<ul class="cv-skills">${items.join('')}</ul>`;
-}
-
-function experienceHtml(raw) {
-  let html = '';
-  eachCommand(raw, 'resumeSubheading', 4, ([role, dates, org, location], end) => {
-    const next = raw.indexOf('\\resumeSubheading', end);
-    const chunk = raw.slice(end, next === -1 ? raw.length : next);
-    let tech = '';
-    eachCommand(chunk, 'resumeTechStack', 1, ([value]) => {
-      tech = value;
-    });
-    html += `
-      <div class="cv-entry">
-        <div class="cv-entry-top">
-          <span class="cv-entry-title">${escapeHtml(unescapeTex(role))}</span>
-          <span class="cv-entry-date">${escapeHtml(unescapeTex(dates))}</span>
-        </div>
-        <div class="cv-entry-sub">
-          <span>${escapeHtml(unescapeTex(org))}</span>
-          <span>${escapeHtml(unescapeTex(location))}</span>
-        </div>
-        ${tech ? `<p class="cv-tech"><em>Tech Stack:</em> ${escapeHtml(unescapeTex(tech))}</p>` : ''}
-        ${bulletsHtml(chunk)}
-      </div>
-    `;
-  });
-  return html;
-}
-
-function projectsHtml(raw) {
-  let html = '';
-  let i = 0;
-  while (i < raw.length) {
-    const idx = raw.indexOf('\\begin{resumeProject}', i);
-    if (idx === -1) break;
-    const taken = takeArgs(raw, idx + '\\begin{resumeProject}'.length, 2);
-    if (!taken) break;
-    const endEnv = raw.indexOf('\\end{resumeProject}', taken.end);
-    if (endEnv === -1) break;
-    const [name, tech] = taken.args;
-    html += `
-      <div class="cv-entry">
-        <div class="cv-entry-title">${escapeHtml(unescapeTex(name))}</div>
-        <p class="cv-tech"><em>Tech Stack:</em> ${escapeHtml(unescapeTex(tech))}</p>
-        ${bulletsHtml(raw.slice(taken.end, endEnv))}
-      </div>
-    `;
-    i = endEnv + '\\end{resumeProject}'.length;
-  }
-  return html;
-}
-
-function educationHtml(raw) {
-  let html = '';
-  eachCommand(raw, 'resumeEducationLine', 4, ([degree, year, school, detail]) => {
-    html += `
-      <div class="cv-edu">
-        <div class="cv-entry-top">
-          <span class="cv-entry-title">${escapeHtml(unescapeTex(degree))}</span>
-          <span class="cv-entry-date">${escapeHtml(unescapeTex(year))}</span>
-        </div>
-        <div class="cv-entry-sub">
-          <span>${escapeHtml(unescapeTex(school))}</span>
-          <span>${escapeHtml(unescapeTex(detail))}</span>
-        </div>
-      </div>
-    `;
-  });
-  return html;
-}
-
-function paragraphHtml(raw) {
-  const cleaned = raw
-    .replace(/\\(?:resumeItemListStart|resumeItemListEnd|resumeSubHeadingListStart|resumeSubHeadingListEnd)/g, '')
-    .replace(/\\begin\{itemize\}[\s\S]*?\\end\{itemize\}/g, '')
-    .replace(/\\vspace\{[^}]+\}/g, '')
-    .replace(/\\small/g, '')
-    .trim();
-  return cleaned ? `<p class="cv-summary">${inlineHtml(cleaned)}</p>` : '';
-}
-
-function sectionBody(title, raw) {
-  const key = title.toLowerCase();
-  if (key.includes('skill')) return skillsHtml(raw);
-  if (key.includes('experience')) return experienceHtml(raw);
-  if (key.includes('project')) return projectsHtml(raw);
-  if (key.includes('education')) return educationHtml(raw);
-  if (key.includes('certification') || key.includes('achievement')) {
-    return bulletsHtml(raw) || paragraphHtml(raw);
-  }
-  return paragraphHtml(raw) || bulletsHtml(raw);
-}
-
-function cvTexToHtml(tex) {
-  const body = documentBody(tex);
-  const sections = body
-    .replace(/\\begin\{center\}[\s\S]*?\\end\{center\}/, '')
-    .split(/\\section\{([^}]+)\}/);
-
-  let sectionsHtml = '';
-  for (let i = 1; i < sections.length; i += 2) {
-    const title = unescapeTex(sections[i]).trim();
-    sectionsHtml += `
-      <section class="cv-section">
-        <h2>${escapeHtml(title)}</h2>
-        ${sectionBody(title, sections[i + 1] || '')}
-      </section>
-    `;
   }
 
-  return headerHtml(body) + sectionsHtml;
+  return <div className="resume-contact">{content}</div>;
 }
 
 export default function ResumePage() {
-  const html = cvTexToHtml(loadCvTex());
+  const resume = parseResume();
+  const initials = resume.name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2);
+
+  const jump = [
+    { href: '#summary', label: 'Summary' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#education', label: 'Education' },
+    { href: '#credentials', label: 'Credentials' },
+  ];
+
   return (
-    <div className="cv-page">
-      <div className="cv-toolbar">
-        <DownloadResumeButton />
-      </div>
-      <article className="cv-sheet" dangerouslySetInnerHTML={{ __html: html }} />
-    </div>
+    <section className="container page-top resume-page">
+      <header className="resume-page-head no-print">
+        <div>
+          <span className="eyebrow">Document / Curriculum Vitae</span>
+          <h1 className="display">Professional resume</h1>
+          <p>
+            A hiring-ready profile covering production engineering, AI systems,
+            and shipped products. Download the PDF or print any section.
+          </p>
+        </div>
+        <ResumeActions />
+      </header>
+
+      <nav className="resume-jump no-print" aria-label="Resume sections">
+        {jump.map((item) => (
+          <a key={item.href} href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <article className="resume-doc">
+        <header className="resume-masthead">
+          <div className="resume-identity">
+            <span className="resume-mark" aria-hidden="true">
+              {initials}
+            </span>
+            <div>
+              <p className="resume-label">Software Engineer</p>
+              <h2 className="resume-name">{resume.name}</h2>
+              <p className="resume-tagline">{resume.tagline}</p>
+              <p className="resume-print-contacts">
+                {resume.contacts.map((contact) => contact.label).join('  ·  ')}
+              </p>
+            </div>
+          </div>
+          <div className="resume-masthead-meta">
+            <span className="resume-avail">Open to full-time roles</span>
+            <p>Mumbai · Remote / Hybrid</p>
+          </div>
+        </header>
+
+        <section className="resume-lead" aria-labelledby="summary">
+          <SectionTitle id="summary">Professional summary</SectionTitle>
+          <p className="resume-summary">
+            <Inline parts={resume.summary} />
+          </p>
+        </section>
+
+        <div className="resume-body">
+        <div className="resume-main">
+            <section className="resume-block" aria-labelledby="experience">
+              <SectionTitle id="experience">Work experience</SectionTitle>
+              <div className="resume-entries">
+                {resume.experience.map((role) => (
+                  <article
+                    key={`${role.org}-${role.role}`}
+                    className={`resume-entry${role.current ? ' is-current' : ''}`}
+                  >
+                    <div className="resume-entry-head">
+                      <div>
+                        <h3>{role.role}</h3>
+                        <p className="resume-org">
+                          {role.org}
+                          <span> · {role.location}</span>
+                        </p>
+                      </div>
+                      <div className="resume-dates">
+                        {role.current && <span className="resume-now">Current</span>}
+                        <time>{role.dates}</time>
+                      </div>
+                    </div>
+                    {role.tech.length > 0 && (
+                      <div className="resume-tech">
+                        {role.tech.map((item) => (
+                          <span key={item}>{item}</span>
+                        ))}
+                      </div>
+                    )}
+                    <ul>
+                      {role.items.map((item, index) => (
+                        <li key={index}>
+                          <Inline parts={item} />
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-block" aria-labelledby="projects">
+              <SectionTitle id="projects">Selected projects</SectionTitle>
+              <div className="resume-entries">
+                {resume.projects.map((project) => (
+                  <article key={project.name} className="resume-entry">
+                    <div className="resume-entry-head">
+                      <h3>{project.name}</h3>
+                    </div>
+                    {project.tech.length > 0 && (
+                      <div className="resume-tech">
+                        {project.tech.map((item) => (
+                          <span key={item}>{item}</span>
+                        ))}
+                      </div>
+                    )}
+                    <ul>
+                      {project.items.map((item, index) => (
+                        <li key={index}>
+                          <Inline parts={item} />
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+
+        <aside className="resume-rail">
+            <section className="resume-block resume-block-contact" aria-labelledby="contact">
+              <SectionTitle id="contact">Contact</SectionTitle>
+              <div className="resume-contact-list">
+                {resume.contacts.map((contact) => (
+                  <ContactRow key={`${contact.kind}-${contact.label}`} contact={contact} />
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-block" aria-labelledby="skills">
+              <SectionTitle id="skills">Technical skills</SectionTitle>
+              <div className="resume-skill-groups">
+                {resume.skills.map((group) => (
+                  <div key={group.label} className="resume-skill-group">
+                    <h3>{group.label}</h3>
+                    <p>{group.items.join(' · ')}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-block" aria-labelledby="education">
+              <SectionTitle id="education">Education</SectionTitle>
+              <div className="resume-edu-list">
+                {resume.education.map((row) => (
+                  <div key={row.degree} className="resume-edu">
+                    <div className="resume-edu-top">
+                      <strong>{row.degree}</strong>
+                      <span>{row.year}</span>
+                    </div>
+                    <p>{row.school}</p>
+                    <p className="resume-edu-detail">{row.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-block" aria-labelledby="credentials">
+              <SectionTitle id="credentials">Certifications</SectionTitle>
+              <ul className="resume-plain-list">
+                {resume.certifications.map((item, index) => (
+                  <li key={index}>
+                    <Inline parts={item} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {resume.achievements.length > 0 && (
+              <section className="resume-block" aria-labelledby="achievements">
+                <SectionTitle id="achievements">Recognition</SectionTitle>
+                <ul className="resume-plain-list">
+                  {resume.achievements.map((item, index) => (
+                    <li key={index}>
+                      <Award size={14} className="resume-award" />
+                      <span>
+                        <Inline parts={item} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {resume.languages.length > 0 && (
+              <section className="resume-block" aria-labelledby="languages">
+                <SectionTitle id="languages">Languages</SectionTitle>
+                <p className="resume-languages">{resume.languages.join(' · ')}</p>
+              </section>
+            )}
+          </aside>
+        </div>
+      </article>
+    </section>
   );
 }

@@ -18,32 +18,27 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), 'Outfit', system-ui, sans-serif;
   background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 0% 0%, rgba(26, 22, 18, 0.035), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(110, 85, 50, 0.05), transparent 50%);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-size: var(--font-size-body);
-  line-height: 1.6;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  line-height: 1.65;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  border-radius: 0;
-  transition:
-    background-color var(--duration-slow) var(--ease),
-    color var(--duration-slow) var(--ease);
 }
 
 ::selection {
   background: var(--color-accent-soft);
   color: var(--color-accent);
-}
-
-.dark-theme ::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-hover);
 }
 
 ::-webkit-scrollbar {
@@ -86,8 +81,11 @@ main {
 }
 
 #main-content {
+  position: relative;
+  z-index: 1;
   background: transparent;
   border-radius: 0;
+  padding-bottom: var(--space-9);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -99,22 +97,25 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif), 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
 }
 
 .display {
+  font-family: var(--font-serif), 'Fraunces', Georgia, serif;
   font-size: var(--font-size-display);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 
 .h-section {
+  font-family: var(--font-serif), 'Fraunces', Georgia, serif;
   font-size: var(--font-size-h2);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.03em;
 }
 
@@ -132,10 +133,11 @@ h6 {
 
 .eyebrow {
   display: block;
-  font-size: var(--font-size-label);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--text-muted);
 }
 
@@ -158,27 +160,6 @@ h6 {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.skip-link {
-  position: fixed;
-  top: var(--space-3);
-  left: var(--space-3);
-  z-index: 1000;
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-fg);
-  color: var(--color-bg);
-  font-size: var(--font-size-label);
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  transform: translateY(-120%);
-  transition: transform var(--duration-base) var(--ease);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
 }
 
 :focus-visible {

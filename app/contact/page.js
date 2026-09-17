@@ -47,7 +47,7 @@ const contactCards = [
     { icon: <Github size={16} />, k: 'GitHub', v: site.github.handle, href: site.github.url, external: true },
     { icon: <Linkedin size={16} />, k: 'LinkedIn', v: site.linkedin.label, href: site.linkedin.url, external: true },
     { icon: <Calendar size={16} />, k: 'Schedule', v: 'Book a call', href: '#', external: false },
-    { icon: <FileText size={16} />, k: 'Resume', v: 'View online', href: site.resumePdf, external: true },
+    { icon: <FileText size={16} />, k: 'Resume', v: 'View online', href: '/resume', external: false },
 ];
 
 export default function HireMePage() {
@@ -73,6 +73,7 @@ export default function HireMePage() {
         <>
             <section className="container-narrow page-top contact-hero">
                 <Reveal>
+                    <span className="eyebrow">Contact / Hire</span>
                     <span className="status-badge">
                         <span className="status-dot" /> Available for full-time opportunities
                     </span>
@@ -85,7 +86,7 @@ export default function HireMePage() {
                     </p>
                     <div className="hero-cta">
                         <a href="#" className="btn btn-accent btn-lg"><Calendar size={17} /> Schedule a Call</a>
-                        <a href={site.resumePdf} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg"><FileText size={16} /> View Resume</a>
+                        <Link href="/resume" className="btn btn-primary btn-lg"><FileText size={16} /> View Resume</Link>
                         <a href={gmailComposeUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg"><Mail size={16} /> Email Me</a>
                     </div>
                 </Reveal>

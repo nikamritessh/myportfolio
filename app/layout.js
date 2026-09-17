@@ -1,28 +1,23 @@
 import './globals.css';
 import './mobile.css';
-import { IBM_Plex_Sans } from 'next/font/google';
+import { Fraunces, Outfit } from 'next/font/google';
 import { Agentation } from 'agentation';
 import SiteChrome from './components/SiteChrome';
-import { ThemeProvider } from './context/ThemeContext';
 
-const ibmPlex = IBM_Plex_Sans({
+const sans = Outfit({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-sans',
 });
 
-const themeScript = `
-(function(){
-  try {
-    var t = localStorage.getItem('theme') || 'light';
-    var d = t === 'dark';
-    var r = document.documentElement;
-    if (d) r.classList.add('dark-theme');
-    r.style.colorScheme = d ? 'dark' : 'light';
-  } catch (e) {}
-})();
-`;
+const serif = Fraunces({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-serif',
+});
 
 export const metadata = {
   metadataBase: new URL('https://riteshnikam.dev'),
@@ -67,26 +62,21 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#dce9e9' },
-    { media: '(prefers-color-scheme: dark)', color: '#2f4345' },
-  ],
+  themeColor: '#f3eee4',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={ibmPlex.variable} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#dce9e9" />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <meta name="theme-color" content="#f3eee4" />
       </head>
       <body suppressHydrationWarning>
-        <ThemeProvider>
-          <SiteChrome>{children}</SiteChrome>
-          {process.env.NODE_ENV === 'development' && <Agentation />}
-        </ThemeProvider>
+        <SiteChrome>{children}</SiteChrome>
+        {process.env.NODE_ENV === 'development' && <Agentation />}
       </body>
     </html>
   );
