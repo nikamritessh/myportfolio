@@ -6,6 +6,10 @@ import { LayoutGrid, List, Github, ArrowUpRight } from 'lucide-react';
 import SmartImage from './SmartImage';
 import TechBadges from './TechBadges';
 
+function isExternalLink(url) {
+  return Boolean(url && !String(url).includes('example.com'));
+}
+
 export default function ProjectsGallery({ projects }) {
   const [view, setView] = useState('list');
   const [hovered, setHovered] = useState(null);
@@ -52,12 +56,7 @@ export default function ProjectsGallery({ projects }) {
   return (
     <div className="work-gallery">
       <div className="work-gallery__head">
-        <div>
-          <h1 className="display work-gallery__title">Selected work</h1>
-          <p className="work-gallery__lede">
-            AI products, automation platforms, and full-stack systems — each built end to end.
-          </p>
-        </div>
+        <h1 className="display work-gallery__title">Selected work</h1>
 
         <div className="view-toggle" role="group" aria-label="Project layout">
           <button
@@ -70,7 +69,7 @@ export default function ProjectsGallery({ projects }) {
             aria-pressed={view === 'list'}
             aria-label="List view"
           >
-            <List size={18} strokeWidth={2} />
+            <List size={20} strokeWidth={1.75} />
           </button>
           <button
             type="button"
@@ -82,7 +81,7 @@ export default function ProjectsGallery({ projects }) {
             aria-pressed={view === 'grid'}
             aria-label="Grid view"
           >
-            <LayoutGrid size={18} strokeWidth={2} />
+            <LayoutGrid size={20} strokeWidth={1.75} />
           </button>
         </div>
       </div>
@@ -95,6 +94,7 @@ export default function ProjectsGallery({ projects }) {
           >
             {projects.map((project) => {
               const active = hovered === project.slug;
+              const external = isExternalLink(project.link);
               return (
                 <li key={project.slug}>
                   <article
@@ -122,6 +122,7 @@ export default function ProjectsGallery({ projects }) {
                         alt=""
                         monogram={project.title}
                         sizes="100vw"
+                        fit="contain"
                       />
                     </Link>
                     <div className="work-list__top">
@@ -137,21 +138,34 @@ export default function ProjectsGallery({ projects }) {
                             aria-label={`${project.title} on GitHub`}
                             className="work-list__icon"
                           >
-                            <Github size={16} />
+                            <Github size={18} strokeWidth={1.75} />
                           </a>
                         )}
-                        <a
-                          href={project.link || `/projects/${project.slug}`}
-                          target={project.link ? '_blank' : undefined}
-                          rel={project.link ? 'noopener noreferrer' : undefined}
-                          aria-label={`Open ${project.title}`}
-                          className="work-list__icon"
-                        >
-                          <ArrowUpRight size={16} />
-                        </a>
+                        {external ? (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${project.title} link`}
+                            className="work-list__icon"
+                          >
+                            <ArrowUpRight size={18} strokeWidth={1.75} />
+                          </a>
+                        ) : (
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            aria-label={`${project.title} case study`}
+                            className="work-list__icon"
+                          >
+                            <ArrowUpRight size={18} strokeWidth={1.75} />
+                          </Link>
+                        )}
                       </div>
                     </div>
                     <p className="work-list__desc">{project.description}</p>
+                    {project.highlight && (
+                      <p className="work-list__highlight">{project.highlight}</p>
+                    )}
                     <TechBadges tags={project.tags} />
                   </article>
                 </li>
@@ -180,6 +194,7 @@ export default function ProjectsGallery({ projects }) {
                   alt={`${preview.title} preview`}
                   monogram={preview.title}
                   sizes={`${previewBox.width}px`}
+                  fit="contain"
                 />
               </div>
             ) : null}
@@ -187,53 +202,67 @@ export default function ProjectsGallery({ projects }) {
         </div>
       ) : (
         <div className="work-grid">
-          {projects.map((project) => (
-            <article key={project.slug} className="work-card">
-              <Link
-                href={`/projects/${project.slug}`}
-                className="work-card__media"
-                aria-label={`${project.title} case study`}
-              >
-                <SmartImage
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  monogram={project.title}
-                  sizes="(max-width: 900px) 100vw, 40vw"
-                />
-              </Link>
-              <div className="work-card__body">
-                <div className="work-card__top">
-                  <h2 className="work-card__title">
-                    <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                  </h2>
-                  <div className="work-list__actions">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} on GitHub`}
-                        className="work-list__icon"
-                      >
-                        <Github size={16} />
-                      </a>
-                    )}
-                    <a
-                      href={project.link || `/projects/${project.slug}`}
-                      target={project.link ? '_blank' : undefined}
-                      rel={project.link ? 'noopener noreferrer' : undefined}
-                      aria-label={`Open ${project.title}`}
-                      className="work-list__icon"
-                    >
-                      <ArrowUpRight size={16} />
-                    </a>
+          {projects.map((project) => {
+            const external = isExternalLink(project.link);
+            return (
+              <article key={project.slug} className="work-card">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="work-card__media"
+                  aria-label={`${project.title} case study`}
+                >
+                  <SmartImage
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    monogram={project.title}
+                    sizes="(max-width: 900px) 100vw, 40vw"
+                    fit="contain"
+                  />
+                </Link>
+                <div className="work-card__body">
+                  <div className="work-card__top">
+                    <h2 className="work-card__title">
+                      <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                    </h2>
+                    <div className="work-list__actions">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} on GitHub`}
+                          className="work-list__icon"
+                        >
+                          <Github size={18} strokeWidth={1.75} />
+                        </a>
+                      )}
+                      {external ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title} link`}
+                          className="work-list__icon"
+                        >
+                          <ArrowUpRight size={18} strokeWidth={1.75} />
+                        </a>
+                      ) : (
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          aria-label={`${project.title} case study`}
+                          className="work-list__icon"
+                        >
+                          <ArrowUpRight size={18} strokeWidth={1.75} />
+                        </Link>
+                      )}
+                    </div>
                   </div>
+                  <p className="work-card__desc">{project.description}</p>
+                  <TechBadges tags={project.tags} />
                 </div>
-                <p className="work-card__desc">{project.description}</p>
-                <TechBadges tags={project.tags} />
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
     </div>

@@ -2,21 +2,23 @@ export const projects = [
     {
         title: 'OutCallerAI',
         subtitle: 'AI Voice Calling Platform',
-        category: 'AI Product',
+        category: 'Voice AI',
         year: '2025',
         listed: true,
         tags: ['Python', 'OpenAI', 'Gemini', 'FastAPI', 'TypeScript', 'React', 'Next.js'],
         image: '/projects/outcallerai.png',
         description:
-            'Automate inbound & outbound calls with ultra-realistic AI voices. Scale your outreach across any industry without extra manpower.',
+            'Automate inbound and outbound calls with realistic AI voices — from conversation flows to the operator dashboard.',
+        highlight:
+            'Built call orchestration and LLM conversation flows with FastAPI and Next.js for a production voice AI product.',
         color: '#111111',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription:
                 'OutCallerAI is a production voice AI platform for inbound and outbound calling, built with FastAPI, Next.js, and LLM-powered conversation flows.',
             extendedDescription:
-                'The product handles live call orchestration, ultra-realistic voice synthesis, campaign analytics, and human handoff. Work spans API design, model integration, and the operator-facing dashboard.',
+                'The product handles live call orchestration, voice synthesis, campaign analytics, and human handoff. Work spans API design, model integration, and the operator-facing dashboard.',
             pillars: [
                 { label: 'Voice AI' },
                 { label: 'Call analytics' },
@@ -26,12 +28,12 @@ export const projects = [
             features: [
                 {
                     title: 'Inbound & outbound automation',
-                    desc: 'Scale outreach with AI-handled calls across industries without extra manpower.',
+                    desc: 'AI-handled calls for outreach and support without scaling headcount linearly.',
                     type: 'zap',
                 },
                 {
                     title: 'Live call dashboard',
-                    desc: 'Monitor volume, outcomes, success rate, and recent calls in real time.',
+                    desc: 'Operator views for call volume, outcomes, and recent activity.',
                     type: 'activity',
                 },
                 {
@@ -50,15 +52,17 @@ export const projects = [
     {
         title: 'Omni',
         subtitle: 'AI-Powered Personal Workspace',
-        category: 'AI Product',
+        category: 'AI Productivity',
         year: '2026',
         listed: true,
         tags: ['Next.js', 'TypeScript', 'Prisma', 'OpenAI', 'RAG'],
         image: '/projects/omni.png',
         description: 'Full-stack AI workspace for files, tasks, email, and multi-source search with live model streaming.',
+        highlight:
+            'SSE streaming, tool routing, and RAG over documents with OAuth-backed multi-source search.',
         color: '#111111',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: 'Omni is a full-stack AI personal workspace built with TypeScript, React/Next.js, Prisma, authentication, and API integrations for files, tasks, email, and AI workflows.',
             extendedDescription: 'The platform streams model output in real time, routes LLM tools, and runs RAG over documents. Multi-source search covers Google Drive, Gmail, and a local Library, with OAuth connections to Google, Dropbox, OneDrive, and Notion.',
@@ -106,9 +110,11 @@ export const projects = [
         tags: ['React', 'Next.js', 'TypeScript', 'OpenAI'],
         image: '/projects/widget.png',
         description: 'AI customer engagement platform that answers queries, runs API actions, and hands off to human agents.',
+        highlight:
+            'Omnichannel inbox with an Action Engine for CRM, scheduling, and human takeover under RBAC.',
         color: '#111111',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: 'Widget is an AI customer engagement assistant that answers business queries, executes API-driven actions, and escalates conversations to human agents with full history.',
             extendedDescription: 'Six communication channels sit in one interface. An Action Engine handles CRM sync, lead capture, scheduling, payments, and custom REST workflows behind RBAC, audit logs, and identity checks.',
@@ -149,11 +155,11 @@ export const projects = [
         year: '2025',
         listed: false,
         tags: ['Next.js', 'FastAPI', 'OpenAI', 'WebSockets'],
-        image: '/projects/healix.png',
+        image: null,
         description: 'AI-powered health companion for anxiety management, symptom checking, and emergency guidance.',
         color: '#3b82f6',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "Healix is an AI-powered healthcare and mental-health companion designed to assist users during moments of uncertainty, anxiety, and medical concern. The platform combines physical health guidance, mental health support, and emergency assistance into a single, unified system.",
             extendedDescription: "Unlike traditional health apps that focus on only one aspect, Healix provides real-time guidance, voice-based therapy, and emergency navigation, helping users understand what to do next when it matters most. The project focuses on early intervention, emotional support, and decision guidance, making healthcare assistance more accessible and less intimidating.",
@@ -209,11 +215,11 @@ export const projects = [
         year: '2025',
         listed: false,
         tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'Python'],
-        image: '/projects/autoniqx.png',
+        image: null,
         description: 'AI-powered email automation platform that intelligently manages campaigns, personalizes outreach, and optimizes engagement with minimal human effort.',
         color: '#8b5cf6',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "AUTONIQX is an enterprise-grade AI automation platform designed to simplify and optimize email marketing workflows. The platform uses intelligent automation and AI decision-making to manage campaigns, personalize emails, handle follow-ups, and continuously improve engagement results — all with minimal human intervention.",
             extendedDescription: "AUTONIQX helps businesses automate their entire email marketing lifecycle using AI. Instead of manually managing campaigns, contacts, and follow-ups, users can rely on the platform’s intelligent system to handle everything automatically. It is built for startups, agencies, and businesses that want smarter outreach without increasing operational effort. The platform solves critical problems like inefficient manual campaigns, poorly timed follow-ups, and the difficulty of personalization at scale by using AI logic that adapts and improves over time.",
@@ -263,11 +269,11 @@ export const projects = [
         year: '2025',
         listed: false,
         tags: ['Next.js 16', 'FastAPI', 'PostgreSQL', 'OpenAI'],
-        image: '/projects/foresense.png',
+        image: null,
         description: 'AI-powered resume and job intelligence platform that analyzes resumes, matches them with real jobs, and tracks applications.',
         color: '#10b981',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "FORESENSE is a full-stack, enterprise-grade AI Resume Intelligence platform designed to help job seekers improve their resumes, match with real job opportunities, and track their job applications intelligently.",
             extendedDescription: "Unlike basic ATS score checkers, FORESENSE provides a complete end-to-end career workflow — from resume analysis and AI-driven improvements to real job matching, application tracking, and career guidance — all in one platform. The platform integrates modern AI models with real-world hiring workflows to ensure resumes are optimized for Applicant Tracking Systems (ATS) while also aligning with actual job market requirements. It is built with a strong focus on real usability, clean enterprise UI, and scalable architecture, making it suitable for individual job seekers, HR teams, and training academies.",
@@ -324,7 +330,9 @@ export const projects = [
         listed: true,
         tags: ['Next.js', 'Tailwind CSS', 'MQTT', 'Supabase', 'IoT Sensors'],
         image: '/projects/iot.png',
-        description: 'Designed a real-time IoT data logging system to collect and store sensor readings on the cloud.',
+        description: 'Real-time IoT data logging that bridges sensors to cloud storage with a live monitoring dashboard.',
+        highlight:
+            'MQTT ingestion into Supabase with a Next.js dashboard for live sensor monitoring.',
         color: '#38bdf8',
         github: 'https://github.com/nikamritessh',
         link: 'https://www.ijariit.com/manuscript/iot-based-data-logging-system-using-cloud/',
@@ -373,11 +381,11 @@ export const projects = [
         year: '2025',
         listed: false,
         tags: ['Python', 'TensorFlow', 'DQN', 'FastAPI', 'Flutter', 'Render'],
-        image: '/projects/drone.png',
+        image: null,
         description: 'Built an AI-driven autonomous drone navigation system using Deep Q-Learning.',
         color: '#8b5cf6',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "Built an AI-driven autonomous drone navigation system using Deep Q-Learning (DQN) for real-time decision making.",
             extendedDescription: "Deployed backend services on Render and packaged the system as an Android APK, featuring a Flutter app for real-time control and visualization.",
@@ -417,11 +425,11 @@ export const projects = [
         year: '2025',
         listed: false,
         tags: ['Python', 'NLP', 'Naive Bayes', 'TF-IDF', 'FastAPI', 'Flutter'],
-        image: '/projects/spam.png',
+        image: null,
         description: 'Implemented an NLP-based spam email classification system with real-time detection.',
         color: '#ec4899',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "Implemented an NLP-based spam email classification system using advanced text processing algorithms.",
             extendedDescription: "Achieved accurate and fast classification suitable for real-time usage, integrated into a user-friendly Flutter mobile application.",
@@ -461,11 +469,11 @@ export const projects = [
         year: '2024',
         listed: false,
         tags: ['Web Security', 'Vulnerability Assessment', 'CWE', 'OWASP'],
-        image: '/projects/security.png',
+        image: null,
         description: 'Conducted a security assessment of government websites focusing on authentication mechanisms.',
         color: '#10b981',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "Conducted a security assessment of government websites focusing on authentication mechanisms and discovering critical flaws.",
             extendedDescription: "Prepared detailed vulnerability reports with clear mitigation strategies and provided actionable recommendations aligned with secure coding standards.",
@@ -505,11 +513,11 @@ export const projects = [
         year: '2023',
         listed: false,
         tags: ['HTML', 'CSS', 'JavaScript'],
-        image: '/projects/restaurant.png',
+        image: null,
         description: 'Developed a fully responsive restaurant website with a strong focus on UI/UX.',
         color: '#facc15',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "Developed a fully responsive restaurant website with a strong focus on UI/UX, ensuring a premium digital presence for the brand.",
             extendedDescription: "Optimized layout, typography, and animations for a professional brand presence. The project ensures fast loading performance and cross-browser compatibility.",
@@ -549,11 +557,11 @@ export const projects = [
         year: '2023',
         listed: false,
         tags: ['Java', 'JavaFX', 'Swing'],
-        image: '/projects/banking.png',
+        image: null,
         description: 'Developed core banking system functionalities such as account creation, transactions, and balance management.',
         color: '#ef4444',
         github: 'https://github.com/nikamritessh',
-        link: 'https://example.com',
+        link: null,
         details: {
             mainDescription: "Developed core banking system functionalities such as account creation, transactions, and balance management using Java.",
             extendedDescription: "Implemented business logic using object-oriented Java principles. Designed the system to be modular and easily extensible for future financial features.",
@@ -595,29 +603,32 @@ export const experiences = [
         period: 'June 2025 — Present',
         startDate: '2025-06-01',
         endDate: null,
-        location: 'Full-stack Development',
+        location: 'Full-stack',
+        engagement: 'Full-time',
         type: 'zap',
-        description: 'Transitioned to full-time after internship based on strong performance.',
+        description: 'Full-stack engineering on OutCallerAI after transitioning from internship.',
         details: [
-            'Working on OutCallerAI, contributing to full-stack features (frontend + backend).',
-            'Implementing scalable functionalities, integrating APIs, and enhancing UI/UX.',
-            'Collaborating with cross-functional teams to drive new product enhancements.'
+            'Shipping full-stack features for OutCallerAI across FastAPI services and the Next.js operator UI.',
+            'Integrating LLM and voice pipelines into production call workflows.',
+            'Improving API contracts, dashboards, and day-to-day product UX with the team.',
         ],
-        tags: ['Full-stack', 'OutCallerAI', 'API Integration', 'UI/UX']
+        tags: ['Full-stack', 'OutCallerAI', 'Voice AI', 'Next.js'],
     },
     {
-        company: 'Omiyo (UK Company)',
+        company: 'Omiyo (UK)',
         role: 'Software Developer (Contract)',
         period: 'Dec 2025 — Jun 2026',
         startDate: '2025-12-01',
         endDate: '2026-06-25',
-        location: 'Remote (UK)',
+        location: 'Remote',
+        engagement: 'Contract · concurrent with full-time',
         type: 'globe',
-        description: 'Developing AsiansVibe, a social media community platform for asians abroad and businesses.',
+        description: 'Contract development on AsiansVibe, a community platform for Asians abroad and local businesses.',
         details: [
-            'AsiansVibe project: social media community platform for asians people abroad also for businessness'
+            'Built product features for AsiansVibe, a social community platform for diaspora users and businesses.',
+            'Worked remotely with a UK-based team on web product delivery.',
         ],
-        tags: ['Social Media', 'Community', 'Next.js', 'Contract']
+        tags: ['Next.js', 'Community', 'Contract'],
     },
     {
         company: 'Freelance',
@@ -625,16 +636,16 @@ export const experiences = [
         period: '2025 — Present',
         startDate: '2025-01-01',
         endDate: null,
-        location: 'Global / Remote',
+        location: 'Remote',
+        engagement: 'Independent · concurrent with employment',
         type: 'award',
-        description: 'Delivering tailored digital solutions and expert software consultancy to international clients.',
+        description: 'Selected freelance engagements building web and AI-powered products for clients.',
         details: [
-            'Built complex web applications and interfaces for diverse industry verticals.',
-            'Consulted on technical architecture and digital transformation for startups.',
-            'Delivered end-to-end projects from conceptualization to global deployment.'
+            'Delivered full-stack web applications for clients across different industries.',
+            'Advised on architecture and shipped projects from concept through deployment.',
         ],
-        tags: ['Consulting', 'Full-stack', 'Global Delivery'],
-        highlight: true
+        tags: ['Consulting', 'Full-stack', 'Remote'],
+        highlight: true,
     },
     {
         company: 'Singularity Technologies',
@@ -642,16 +653,16 @@ export const experiences = [
         period: 'Aug 2024 — Jan 2025',
         startDate: '2024-08-01',
         endDate: '2025-01-31',
-        location: 'Frontend Development',
+        location: 'Frontend',
+        engagement: 'Internship',
         type: 'terminal',
-        description: 'Contributed to frontend development for multiple internal and client projects.',
+        description: 'Frontend and security work across internal products and client projects.',
         details: [
-            'OutRiskAI: Built and improved frontend components.',
-            'Hiranandani VAPT Project: Performed penetration testing and prepared security reports.',
-            'Company Website: Led frontend design and implementation.',
-            'Gained experience with modern frameworks in an agile development environment.'
+            'Built and improved frontend components for OutRiskAI.',
+            'Supported the Hiranandani VAPT project with testing and security reporting.',
+            'Led frontend design and implementation for the company website.',
         ],
-        tags: ['Frontend', 'VAPT', 'Security', 'Agile']
+        tags: ['Frontend', 'VAPT', 'Security'],
     },
 ];
 
@@ -740,27 +751,27 @@ export const caseStudies = [
         problem: 'Industrial sectors lacked a reliable 24/7 real-time monitoring system for operational variables, relying on error-prone manual logging.',
         solution: 'Developed an automated IoT framework with a centralized cloud database, featuring real-time data transmission and a multi-user visual dashboard.',
         metrics: [
-            { label: 'Monitoring', value: '24/7' },
-            { label: 'Reliability', value: '100%' },
-            { label: 'OpEx', value: '-40%' }
+            { label: 'Focus', value: 'Real-time' },
+            { label: 'Stack', value: 'MQTT + Cloud' },
+            { label: 'Output', value: 'Published' },
         ],
         image: '/case-studies/iot-logging.png',
-        color: '#00f2ff',
-        url: 'https://www.ijariit.com/manuscript/iot-based-data-logging-system-using-cloud/'
+        color: '#171717',
+        url: 'https://www.ijariit.com/manuscript/iot-based-data-logging-system-using-cloud/',
     },
     {
         id: '02',
         year: '2024',
         title: 'CWE-287 Vulnerability Disclosure',
         category: 'Cyber Security',
-        problem: 'Identified critical Improper Authentication (CWE-287) vulnerabilities in government infrastructure that could lead to unauthorized access.',
-        solution: 'Reported vulnerabilities through official channels (NCIIPC/CERT-In), providing detailed reproduction steps and mitigation strategies.',
+        problem: 'Identified Improper Authentication (CWE-287) issues in government-facing systems that could enable unauthorized access.',
+        solution: 'Reported findings through official channels (NCIIPC/CERT-In) with reproduction detail and mitigation guidance.',
         metrics: [
-            { label: 'Impact', value: 'Critical' },
-            { label: 'Auth', value: 'Official' },
-            { label: 'Security', value: 'Verified' }
+            { label: 'Class', value: 'CWE-287' },
+            { label: 'Channel', value: 'Official' },
+            { label: 'Status', value: 'Disclosed' },
         ],
         image: '/case-studies/security-ack.png',
-        color: '#ffd700'
-    }
+        color: '#171717',
+    },
 ];

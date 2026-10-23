@@ -149,76 +149,7 @@ export default function ResumePage() {
         </section>
 
         <div className="resume-body">
-        <div className="resume-main">
-            <section className="resume-block" aria-labelledby="experience">
-              <SectionTitle id="experience">Work experience</SectionTitle>
-              <div className="resume-entries">
-                {resume.experience.map((role) => (
-                  <article
-                    key={`${role.org}-${role.role}`}
-                    className={`resume-entry${role.current ? ' is-current' : ''}`}
-                  >
-                    <div className="resume-entry-head">
-                      <div>
-                        <h3>{role.role}</h3>
-                        <p className="resume-org">
-                          {role.org}
-                          <span> · {role.location}</span>
-                        </p>
-                      </div>
-                      <div className="resume-dates">
-                        {role.current && <span className="resume-now">Current</span>}
-                        <time>{role.dates}</time>
-                      </div>
-                    </div>
-                    {role.tech.length > 0 && (
-                      <div className="resume-tech">
-                        {role.tech.map((item) => (
-                          <span key={item}>{item}</span>
-                        ))}
-                      </div>
-                    )}
-                    <ul>
-                      {role.items.map((item, index) => (
-                        <li key={index}>
-                          <Inline parts={item} />
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            <section className="resume-block" aria-labelledby="projects">
-              <SectionTitle id="projects">Selected projects</SectionTitle>
-              <div className="resume-entries">
-                {resume.projects.map((project) => (
-                  <article key={project.name} className="resume-entry">
-                    <div className="resume-entry-head">
-                      <h3>{project.name}</h3>
-                    </div>
-                    {project.tech.length > 0 && (
-                      <div className="resume-tech">
-                        {project.tech.map((item) => (
-                          <span key={item}>{item}</span>
-                        ))}
-                      </div>
-                    )}
-                    <ul>
-                      {project.items.map((item, index) => (
-                        <li key={index}>
-                          <Inline parts={item} />
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </div>
-
-        <aside className="resume-rail">
+          <aside className="resume-rail">
             <section className="resume-block resume-block-contact" aria-labelledby="contact">
               <SectionTitle id="contact">Contact</SectionTitle>
               <div className="resume-contact-list">
@@ -290,6 +221,75 @@ export default function ResumePage() {
               </section>
             )}
           </aside>
+
+          <div className="resume-main">
+            <section className="resume-block" aria-labelledby="experience">
+              <SectionTitle id="experience">Work experience</SectionTitle>
+              <div className="resume-entries">
+                {resume.experience.map((role) => (
+                  <article
+                    key={`${role.org}-${role.role}`}
+                    className={`resume-entry${role.current ? ' is-current' : ''}`}
+                  >
+                    <div className="resume-entry-head">
+                      <div>
+                        <h3>{role.role}</h3>
+                        <p className="resume-org">
+                          {role.org}
+                          <span> · {role.location}</span>
+                        </p>
+                      </div>
+                      <div className="resume-dates">
+                        {role.current && <span className="resume-now">Current</span>}
+                        <time>{role.dates}</time>
+                      </div>
+                    </div>
+                    {role.tech.length > 0 && (
+                      <div className="resume-tech">
+                        {role.tech.map((item) => (
+                          <span key={item}>{item}</span>
+                        ))}
+                      </div>
+                    )}
+                    <ul>
+                      {role.items.map((item, index) => (
+                        <li key={index}>
+                          <Inline parts={item} />
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-block" aria-labelledby="projects">
+              <SectionTitle id="projects">Selected projects</SectionTitle>
+              <div className="resume-entries">
+                {resume.projects.map((project) => (
+                  <article key={project.name} className="resume-entry">
+                    <div className="resume-entry-head">
+                      <h3>{project.name}</h3>
+                    </div>
+                    {project.tech.length > 0 && (
+                      <div className="resume-tech">
+                        {project.tech.map((item) => (
+                          <span key={item}>{item}</span>
+                        ))}
+                      </div>
+                    )}
+                    <ul>
+                      {project.items.map((item, index) => (
+                        <li key={index}>
+                          <Inline parts={item} />
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </article>
     </section>

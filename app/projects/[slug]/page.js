@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
-    ArrowRight,
     ArrowLeft,
     Github,
     ExternalLink,
@@ -44,6 +43,7 @@ export default async function ProjectDetail({ params }) {
     const { project, prev, next } = data;
     const related = getRelatedProjects(slug);
     const stack = project.details?.techStack;
+    const hasLiveLink = Boolean(project.link && !String(project.link).includes('example.com'));
 
     const sections = [
         { id: 'overview', label: 'Overview' },
@@ -56,46 +56,60 @@ export default async function ProjectDetail({ params }) {
 
     return (
         <article className="container page-top">
-            {/* Back + header */}
             <Link href="/projects" className="btn btn-ghost btn-sm project-back">
                 <ArrowLeft size={16} /> All projects
             </Link>
 
             <Reveal className="project-detail-head">
-                <span className="showcase-cat">{project.category}</span>
-                <h1 className="display">
-                    {project.title}
-                </h1>
-                {project.subtitle && (
-                    <p className="body-lg">
-                        {project.subtitle}
+                <span className="showcase-cat">{project.category} · {project.year}</span>
+                <h1 className="display">{project.title}</h1>
+                {project.subtitle && <p className="body-lg">{project.subtitle}</p>}
+                {project.highlight && (
+                    <p className="project-highlight">
+                        <span className="project-highlight__label">Engineering</span>
+                        {project.highlight}
                     </p>
                 )}
 
                 <div className="hero-cta">
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
-                        {project.linkLabel || 'Live Demo'} <ExternalLink size={16} />
-                    </a>
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                        <Github size={16} /> GitHub
-                    </a>
+                    {hasLiveLink && (
+                        <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-primary"
+                        >
+                            {project.linkLabel || 'Open link'} <ExternalLink size={16} />
+                        </a>
+                    )}
+                    {project.github && (
+                        <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-secondary"
+                        >
+                            <Github size={16} /> Source
+                        </a>
+                    )}
                 </div>
             </Reveal>
 
-            {/* Hero image (no crop) */}
             <Reveal delay={0.05}>
                 <div className="detail-hero-image">
-                    <SmartImage
-                        src={project.image}
-                        alt={`${project.title} interface`}
-                        monogram={project.title}
-                        priority
-                        sizes="(max-width: 900px) 100vw, 1100px"
-                    />
+                    <div className="detail-hero-frame">
+                        <SmartImage
+                            src={project.image}
+                            alt={`${project.title} interface`}
+                            monogram={project.title}
+                            priority
+                            fit="contain"
+                            sizes="(max-width: 900px) 100vw, 1100px"
+                        />
+                    </div>
                 </div>
             </Reveal>
 
-            {/* Meta */}
             <div className="meta-grid meta-grid--after-hero">
                 <div className="meta-item">
                     <div className="meta-k">Category</div>
@@ -111,11 +125,10 @@ export default async function ProjectDetail({ params }) {
                 </div>
                 <div className="meta-item">
                     <div className="meta-k">Core Stack</div>
-                    <div className="meta-v">{project.tags.slice(0, 2).join(', ')}</div>
+                    <div className="meta-v">{project.tags.slice(0, 3).join(', ')}</div>
                 </div>
             </div>
 
-            {/* Body with sticky TOC */}
             <div className="detail-layout">
                 <TableOfContents sections={sections} />
 
@@ -133,9 +146,9 @@ export default async function ProjectDetail({ params }) {
                             <h2>Focus Areas</h2>
                             <div className="grid-2">
                                 {project.details.pillars.map((p) => (
-                                    <div key={p.label} className="note-card" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                                        <Check size={18} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
-                                        <span style={{ fontWeight: 600 }}>{p.label}</span>
+                                    <div key={p.label} className="note-card note-card--inline">
+                                        <Check size={22} strokeWidth={1.75} className="note-card__icon" />
+                                        <span className="note-card__label">{p.label}</span>
                                     </div>
                                 ))}
                             </div>
@@ -159,28 +172,40 @@ export default async function ProjectDetail({ params }) {
                     {stack && (
                         <section id="architecture" className="detail-block">
                             <h2>Architecture &amp; Stack</h2>
-                            <p style={{ marginBottom: 24 }}>
-                                Built with a clean separation between interface, services, and
-                                AI logic — designed to scale and stay maintainable.
+                            <p className="detail-lead">
+                                Clear separation between interface, services, and AI logic —
+                                built to stay maintainable as the product grows.
                             </p>
                             <div className="grid-3">
                                 <div className="note-card">
-                                    <div className="note-k"><Layers size={15} style={{ verticalAlign: '-2px' }} /> Frontend</div>
-                                    {stack.frontend.map((t) => (
-                                        <p key={t} style={{ marginTop: 4 }}>• {t}</p>
-                                    ))}
+                                    <div className="note-k">
+                                        <Layers size={22} strokeWidth={1.7} /> Frontend
+                                    </div>
+                                    <ul className="stack-list">
+                                        {stack.frontend.map((t) => (
+                                            <li key={t}>{t}</li>
+                                        ))}
+                                    </ul>
                                 </div>
                                 <div className="note-card">
-                                    <div className="note-k"><Server size={15} style={{ verticalAlign: '-2px' }} /> Backend</div>
-                                    {stack.backend.map((t) => (
-                                        <p key={t} style={{ marginTop: 4 }}>• {t}</p>
-                                    ))}
+                                    <div className="note-k">
+                                        <Server size={22} strokeWidth={1.7} /> Backend
+                                    </div>
+                                    <ul className="stack-list">
+                                        {stack.backend.map((t) => (
+                                            <li key={t}>{t}</li>
+                                        ))}
+                                    </ul>
                                 </div>
                                 <div className="note-card">
-                                    <div className="note-k"><Cpu size={15} style={{ verticalAlign: '-2px' }} /> AI &amp; Infra</div>
-                                    {stack.ai.map((t) => (
-                                        <p key={t} style={{ marginTop: 4 }}>• {t}</p>
-                                    ))}
+                                    <div className="note-k">
+                                        <Cpu size={22} strokeWidth={1.7} /> AI &amp; Infra
+                                    </div>
+                                    <ul className="stack-list">
+                                        {stack.ai.map((t) => (
+                                            <li key={t}>{t}</li>
+                                        ))}
+                                    </ul>
                                 </div>
                             </div>
                         </section>
@@ -189,46 +214,47 @@ export default async function ProjectDetail({ params }) {
                     <section id="role" className="detail-block">
                         <h2>My Role</h2>
                         <p>
-                            I owned this project end to end as the full stack developer — from
-                            problem framing and system architecture to building the backend
-                            services, integrating the AI logic, and crafting the production
-                            interface. Every layer of {project.title} was designed and
-                            implemented to be reliable, scalable, and genuinely usable.
+                            I owned this project end to end — from problem framing and system
+                            architecture through backend services, AI integration, and the
+                            production interface for {project.title}.
                         </p>
-                        <div className="showcase-tags" style={{ marginTop: 20 }}>
+                        <div className="showcase-tags">
                             {project.tags.map((t) => (
                                 <span key={t} className="tag">{t}</span>
                             ))}
                         </div>
                     </section>
 
-                    <section id="related" className="detail-block" style={{ paddingBottom: 0 }}>
+                    <section id="related" className="detail-block detail-block--last">
                         <h2>Related Projects</h2>
                         <div className="grid-2">
                             {related.map((r) => (
-                                <Link key={r.slug} href={`/projects/${r.slug}`} className="card card-hover" style={{ display: 'block' }}>
-                                    <span className="showcase-cat" style={{ fontSize: 12 }}>{r.category}</span>
-                                    <h3 style={{ marginTop: 8 }}>{r.title}</h3>
-                                    <p style={{ marginTop: 6 }}>{r.description}</p>
+                                <Link key={r.slug} href={`/projects/${r.slug}`} className="related-card">
+                                    <span className="showcase-cat">{r.category}</span>
+                                    <h3>{r.title}</h3>
+                                    <p>{r.description}</p>
                                 </Link>
                             ))}
                         </div>
                     </section>
 
-                    {/* Prev / Next */}
                     <div className="prevnext">
                         {prev ? (
                             <Link href={`/projects/${slugify(prev.title)}`}>
                                 <div className="pn-label">← Previous</div>
                                 <div className="pn-title">{prev.title}</div>
                             </Link>
-                        ) : <span />}
+                        ) : (
+                            <span />
+                        )}
                         {next ? (
                             <Link href={`/projects/${slugify(next.title)}`} className="next">
                                 <div className="pn-label">Next →</div>
                                 <div className="pn-title">{next.title}</div>
                             </Link>
-                        ) : <span />}
+                        ) : (
+                            <span />
+                        )}
                     </div>
                 </div>
             </div>

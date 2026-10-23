@@ -29,7 +29,7 @@ export default function SmartImage({ src, alt, monogram, priority = false, sizes
             alt={alt}
             fill
             className={`image-frame__media ${className}`.trim()}
-            style={{ objectFit: fit, objectPosition: 'center' }}
+            style={{ objectFit: fit, objectPosition: fit === 'contain' ? 'center' : 'top center' }}
             sizes={sizes || '(max-width: 900px) 100vw, 50vw'}
             priority={priority}
             loading={priority ? undefined : 'lazy'}

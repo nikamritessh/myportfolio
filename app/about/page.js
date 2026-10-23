@@ -22,20 +22,20 @@ export const metadata = {
 };
 
 const capabilities = [
-    { icon: <Brain size={20} />, t: 'AI Engineering', d: 'Designing and shipping AI features that solve real business problems.' },
-    { icon: <Cpu size={20} />, t: 'LLMs & RAG', d: 'GPT-4 integrations, retrieval pipelines, and agentic workflows.' },
-    { icon: <Boxes size={20} />, t: 'Automation', d: 'Removing manual operational work with intelligent automation.' },
-    { icon: <Layers size={20} />, t: 'System Design', d: 'Clean, scalable architectures with clear separation of concerns.' },
-    { icon: <Server size={20} />, t: 'Backend', d: 'FastAPI services, REST APIs, auth, and data modeling.' },
-    { icon: <LineChart size={20} />, t: 'Frontend', d: 'Polished, accessible interfaces with React and Next.js.' },
-    { icon: <Database size={20} />, t: 'Databases', d: 'PostgreSQL, Supabase, and ORM-driven data layers.' },
-    { icon: <Cloud size={20} />, t: 'Cloud & Product', d: 'Deployment, infra, and product thinking from idea to launch.' },
+    { icon: <Brain size={28} strokeWidth={1.6} />, t: 'AI Engineering', d: 'Shipping AI features that solve concrete product problems.' },
+    { icon: <Cpu size={28} strokeWidth={1.6} />, t: 'LLMs & RAG', d: 'Model integrations, retrieval pipelines, and agent workflows.' },
+    { icon: <Boxes size={28} strokeWidth={1.6} />, t: 'Automation', d: 'Removing manual operational work with reliable automation.' },
+    { icon: <Layers size={28} strokeWidth={1.6} />, t: 'System Design', d: 'Clear architectures with maintainable separation of concerns.' },
+    { icon: <Server size={28} strokeWidth={1.6} />, t: 'Backend', d: 'FastAPI services, REST APIs, auth, and data modeling.' },
+    { icon: <LineChart size={28} strokeWidth={1.6} />, t: 'Frontend', d: 'Accessible product interfaces with React and Next.js.' },
+    { icon: <Database size={28} strokeWidth={1.6} />, t: 'Databases', d: 'PostgreSQL, Supabase, and ORM-driven data layers.' },
+    { icon: <Cloud size={28} strokeWidth={1.6} />, t: 'Cloud & Product', d: 'Deployment and product thinking from idea to launch.' },
 ];
 
 export default function AboutPage() {
     return (
         <>
-            <section className="container page-top">
+            <section className="container page-top about-page">
                 <div className="about-hero">
                     <Reveal>
                         <div className="about-photo">
@@ -51,56 +51,53 @@ export default function AboutPage() {
                     </Reveal>
 
                     <Reveal delay={0.05}>
-                        <span className="eyebrow">Profile / About</span>
+                        <span className="eyebrow">About</span>
                         <h1 className="display">
-                            I build AI products, not just websites.
+                            I build AI products end to end.
                         </h1>
                         <div className="prose mt-section-sm">
                             <p>
-                                I&apos;m Ritesh Nikam, a Full Stack AI Engineer based in Mumbai. I
-                                design and build production-ready AI products — from LLM-powered
-                                platforms and voice AI systems to automation tools that take real
-                                operational work off people&apos;s plates.
+                                I&apos;m Ritesh Nikam, a Full Stack AI Engineer based in Mumbai.
+                                I design and ship production systems — LLM platforms, voice AI,
+                                and automation tools that take real operational work off people&apos;s plates.
                             </p>
                             <p>
-                                My work sits at the intersection of AI engineering, backend
-                                systems, and product design. I care about shipping software that
-                                is reliable, scalable, and genuinely useful — whether that&apos;s a
-                                healthcare companion, an email automation platform, or a resume
-                                intelligence engine.
+                                My work sits at the intersection of AI engineering, backend systems,
+                                and product interfaces. I care about software that is reliable,
+                                maintainable, and genuinely useful.
                             </p>
                             <p>
-                                I currently work as a Software Engineer at Singularity
-                                Technologies, contribute to an international product on contract,
-                                and take on selected freelance engagements building AI-powered
-                                products end to end.
+                                I currently work as a Software Engineer at Singularity Technologies
+                                on OutCallerAI, with selected contract and freelance engagements
+                                alongside that full-time role.
                             </p>
                         </div>
                         <div className="hero-cta mt-section-sm">
-                            <Link href="/resume" className="btn btn-primary">
-                                <FileText size={16} /> View Resume
+                            <Link href={site.resumePage || '/resume'} className="btn btn-primary">
+                                <FileText size={16} /> View resume
                             </Link>
                             <Link href="/contact" className="btn btn-secondary">
-                                Hire Me <ArrowRight className="arrow" size={16} />
+                                Hire me <ArrowRight className="arrow" size={16} />
                             </Link>
                         </div>
                     </Reveal>
                 </div>
             </section>
 
-            <section className="section">
+            <section className="section about-capabilities">
                 <div className="container">
-                    <Reveal className="section-head">
-                        <span className="eyebrow">How I work</span>
-                        <h2 className="h-section">Capabilities across the stack</h2>
-                        <p>I move comfortably between AI logic, backend services, and the interface — owning features from concept to deployment.</p>
+                    <Reveal className="section-head section-head--plain">
+                        <h2 className="h-section">Capabilities</h2>
+                        <p className="section-head__description">
+                            Comfortable across AI logic, backend services, and interface.
+                        </p>
                     </Reveal>
 
                     <div className="capability-grid">
                         {capabilities.map((c, i) => (
-                            <Reveal key={c.t} delay={i * 0.04}>
+                            <Reveal key={c.t} delay={i * 0.03}>
                                 <div className="capability">
-                                    {c.icon}
+                                    <span className="capability__icon" aria-hidden="true">{c.icon}</span>
                                     <div>
                                         <div className="cap-t">{c.t}</div>
                                         <div className="cap-d">{c.d}</div>

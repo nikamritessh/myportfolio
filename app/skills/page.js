@@ -7,22 +7,20 @@ export const metadata = {
 };
 
 const levels = [
-    { level: 'Expert', color: '#1a1612', desc: 'Daily-driver tools I use to ship production systems.' },
-    { level: 'Advanced', color: '#5e574d', desc: 'Comfortable building and debugging complex features.' },
-    { level: 'Intermediate', color: '#8a8276', desc: 'Working knowledge applied across real projects.' },
+    { level: 'Expert', className: 'level-Expert', desc: 'Daily tools used to ship production systems.' },
+    { level: 'Advanced', className: 'level-Advanced', desc: 'Comfortable building and debugging complex features.' },
+    { level: 'Intermediate', className: 'level-Intermediate', desc: 'Working knowledge applied on real projects.' },
 ];
 
 export default function SkillsPage() {
     return (
         <section className="container page-top">
-            <Reveal className="section-head">
-                <span className="eyebrow">Capabilities / Stack</span>
-                <h1 className="display">
-                    Skills &amp; technologies
-                </h1>
-                <p>
-                    A production-tested stack spanning the full lifecycle of an AI product —
-                    from interface to inference to infrastructure.
+            <Reveal className="section-head section-head--plain">
+                <span className="eyebrow">Skills</span>
+                <h1 className="display">Technologies</h1>
+                <p className="section-head__description">
+                    A production stack spanning interface, APIs, models, and infrastructure.
+                    Levels reflect hands-on use — not inflated labels.
                 </p>
             </Reveal>
 
@@ -31,14 +29,14 @@ export default function SkillsPage() {
             </Reveal>
 
             <Reveal>
-                <div className="grid-3 section-after-head">
+                <div className="level-legend section-after-head">
                     {levels.map((l) => (
-                        <div key={l.level} className="card">
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                                <span className="level-dot" style={{ background: l.color, width: 8, height: 8 }} />
-                                <h3 style={{ margin: 0 }}>{l.level}</h3>
+                        <div key={l.level} className="level-legend__item">
+                            <div className="level-legend__head">
+                                <span className={`level-dot ${l.className}`} />
+                                <h3>{l.level}</h3>
                             </div>
-                            <p style={{ marginTop: 10 }}>{l.desc}</p>
+                            <p>{l.desc}</p>
                         </div>
                     ))}
                 </div>

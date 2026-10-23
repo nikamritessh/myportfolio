@@ -31,7 +31,8 @@ export const site = {
     relocation: 'Open',
     responseTime: 'Within 24 hours',
   },
-  resumePdf: '/resume',
+  resumePdf: '/api/resume',
+  resumePage: '/resume',
 };
 
 /** Opens Gmail compose in a new browser tab */

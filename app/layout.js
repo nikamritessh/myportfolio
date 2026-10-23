@@ -62,7 +62,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#f3eee4',
+  themeColor: '#f5f0e7',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -72,11 +72,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#f3eee4" />
+        <meta name="theme-color" content="#f5f0e7" />
       </head>
       <body suppressHydrationWarning>
         <SiteChrome>{children}</SiteChrome>
-        {process.env.NODE_ENV === 'development' && <Agentation />}
+        <div className="agentation-root">
+          <Agentation />
+        </div>
       </body>
     </html>
   );

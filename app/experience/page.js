@@ -1,92 +1,40 @@
-import { Briefcase, Globe, Award, Terminal, Check } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import { experiences } from '../data';
-import { calculateDuration, formatDuration, getTotalExperience } from '../utils/stats';
+import { calculateDuration, formatDuration } from '../utils/stats';
 
 export const metadata = {
     title: 'Experience',
     description: 'Professional experience of Ritesh Nikam across AI products and full stack engineering roles.',
 };
 
-const iconMap = {
-    zap: <Briefcase size={22} />,
-    globe: <Globe size={22} />,
-    award: <Award size={22} />,
-    terminal: <Terminal size={22} />,
-};
-
 export default function ExperiencePage() {
-    const total = formatDuration(getTotalExperience());
-    const current = experiences.filter((e) => !e.endDate).length;
-
     return (
-        <section className="container-narrow page-top">
-            <Reveal className="section-head">
-                <span className="eyebrow">Career / Timeline</span>
-                <h1 className="display">
-                    Experience
-                </h1>
-                <p>
-                    Building AI products and full stack systems across startups, an
-                    international contract, and independent client work.
-                </p>
-            </Reveal>
+        <section className="container experience-page page-top">
+            <h1 className="display experience-page__title">Experience</h1>
 
-            <Reveal>
-                <div className="stats-bar stats-bar--3">
-                    <div className="stat-cell">
-                        <div className="stat-num">{total}</div>
-                        <div className="stat-text">Total experience</div>
-                    </div>
-                    <div className="stat-cell">
-                        <div className="stat-num"><span className="accent">{current}</span></div>
-                        <div className="stat-text">Active roles</div>
-                    </div>
-                    <div className="stat-cell">
-                        <div className="stat-num">{experiences.length}</div>
-                        <div className="stat-text">Total positions</div>
-                    </div>
-                </div>
-            </Reveal>
-
-            <div className="timeline">
+            <div className="exp-list">
                 {experiences.map((exp, i) => {
                     const duration = formatDuration(calculateDuration(exp.startDate, exp.endDate));
                     const isCurrent = !exp.endDate;
                     return (
-                        <Reveal key={exp.company + i} delay={i * 0.05}>
-                            <div className={`tl-item ${isCurrent ? 'current' : ''}`}>
-                                <span className="tl-node" />
-                                <div className={`tl-card ${exp.highlight ? 'highlight' : ''}`}>
-                                    <div className="tl-head">
-                                        <div className="tl-head-main">
-                                            <span className="tl-logo">{iconMap[exp.type] || <Briefcase size={22} />}</span>
-                                            <div>
-                                                <div className="tl-role">{exp.role}</div>
-                                                <div className="tl-company">{exp.company} · {exp.location}</div>
-                                            </div>
-                                        </div>
-                                        <div className="tl-head-meta">
-                                            <span className="tl-period">{exp.period}</span>
-                                            <div className="tl-duration">{duration}</div>
-                                        </div>
-                                    </div>
-
-                                    <p className="tl-desc">{exp.description}</p>
-
-                                    <ul className="tl-achievements">
-                                        {exp.details.map((d, idx) => (
-                                            <li key={idx}><Check size={16} /> <span>{d}</span></li>
-                                        ))}
-                                    </ul>
-
-                                    <div className="tl-tags">
-                                        {exp.tags.map((t) => (
-                                            <span key={t} className="tag">{t}</span>
-                                        ))}
-                                    </div>
+                        <Reveal key={exp.company + i} delay={i * 0.04}>
+                            <article className={`exp-item ${isCurrent ? 'is-current' : ''}`}>
+                                <div className="exp-item__meta">
+                                    <span className="exp-item__period">{exp.period}</span>
+                                    <span className="exp-item__duration">{duration}</span>
                                 </div>
-                            </div>
+                                <h2 className="exp-item__role">{exp.role}</h2>
+                                <p className="exp-item__company">
+                                    {exp.company}
+                                    {exp.engagement ? ` · ${exp.engagement}` : ''}
+                                </p>
+                                <p className="exp-item__desc">{exp.description}</p>
+                                <ul className="exp-item__points">
+                                    {exp.details.map((d) => (
+                                        <li key={d}>{d}</li>
+                                    ))}
+                                </ul>
+                            </article>
                         </Reveal>
                     );
                 })}

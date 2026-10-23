@@ -11,14 +11,11 @@ export const metadata = {
 export default function CaseStudiesPage() {
     return (
         <section className="container page-top">
-            <Reveal className="section-head">
-                <span className="eyebrow">Research / Case studies</span>
-                <h1 className="display">
-                    Case studies
-                </h1>
-                <p>
-                    Detailed looks at complex problems I&apos;ve solved — from published
-                    research to verified security disclosures with measurable impact.
+            <Reveal className="section-head section-head--plain">
+                <span className="eyebrow">Case studies</span>
+                <h1 className="display">Research &amp; disclosures</h1>
+                <p className="section-head__description">
+                    Published research and verified security work — without inflated outcome metrics.
                 </p>
             </Reveal>
 
@@ -33,21 +30,22 @@ export default function CaseStudiesPage() {
                                         alt={`${study.title} visual`}
                                         monogram={study.title}
                                         priority={i === 0}
+                                        fit="cover"
                                     />
                                 </span>
                             </span>
 
-                            <div>
+                            <div className="showcase-body">
                                 <span className="showcase-cat">{study.category} · {study.year}</span>
                                 <h2 className="showcase-title">{study.title}</h2>
 
                                 <div className="split-grid split-after-title">
                                     <div className="note-card">
-                                        <div className="note-k">The Challenge</div>
+                                        <div className="note-k">Challenge</div>
                                         <p>{study.problem}</p>
                                     </div>
                                     <div className="note-card">
-                                        <div className="note-k">The Solution</div>
+                                        <div className="note-k">Approach</div>
                                         <p>{study.solution}</p>
                                     </div>
                                 </div>
@@ -63,7 +61,12 @@ export default function CaseStudiesPage() {
 
                                 {study.url && (
                                     <div className="showcase-cta">
-                                        <a href={study.url} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
+                                        <a
+                                            href={study.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="btn btn-primary"
+                                        >
                                             Read research paper <ExternalLink size={16} />
                                         </a>
                                     </div>

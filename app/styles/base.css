@@ -13,6 +13,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-top-offset);
+  scroll-padding-bottom: var(--dock-space);
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg-primary);
 }
@@ -21,8 +22,9 @@ body {
   font-family: var(--font-sans), 'Outfit', system-ui, sans-serif;
   background-color: var(--bg-primary);
   background-image:
-    radial-gradient(ellipse 90% 60% at 0% 0%, rgba(26, 22, 18, 0.035), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(110, 85, 50, 0.05), transparent 50%);
+    radial-gradient(ellipse 90% 60% at 0% 0%, rgba(26, 23, 20, 0.03), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(125, 12, 12, 0.03), transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
   background-attachment: fixed;
   color: var(--text-primary);
   font-size: var(--font-size-body);
@@ -85,9 +87,15 @@ main {
   z-index: 1;
   background: transparent;
   border-radius: 0;
-  padding-bottom: var(--space-9);
+  padding-bottom: calc(var(--space-9) + var(--dock-space));
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+/* Keep Agentation above the liquid dock without covering nav items */
+.agentation-root {
+  position: relative;
+  z-index: 230;
 }
 
 /* —— Typography scale —— */
@@ -135,10 +143,16 @@ h6 {
   display: block;
   font-family: var(--font-sans);
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.eyebrow--muted {
   color: var(--text-muted);
+  letter-spacing: 0.06em;
+  font-weight: 500;
 }
 
 .text-muted {
@@ -172,6 +186,10 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
@@ -179,5 +197,14 @@ h6 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-aside:hover .hero-portrait__img,
+  .showcase-media:hover .showcase-image img,
+  .showcase-media:hover .showcase-image .image-frame__media,
+  .work-card:hover .work-card__media img,
+  .work-card:hover .work-card__media .image-frame__media,
+  .work-card:hover {
+    transform: none !important;
   }
 }

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import {
     ArrowRight,
+    ArrowUpRight,
+    FileText,
     Github,
     Linkedin,
     Mail,
@@ -24,128 +26,116 @@ export default function Home() {
                 <div className="container hero">
                     <div className="hero-copy">
                         <h1 className="hero-name">{site.name}</h1>
-                        <p className="hero-role">{site.title}</p>
+                        <p className="hero-role">
+                            Software Engineer · Full-Stack · AI Builder
+                        </p>
 
                         <p className="hero-title">
-                            LLM products, voice AI, and automation — shipped end to end.
+                            Building intelligent software, from idea to production.
                         </p>
 
                         <p className="hero-desc">
-                            Currently at Singularity Technologies on OutCallerAI.
-                            I take features from API design and model integration through
-                            to the interface people actually use.
+                            Currently at Singularity Technologies on OutCallerAI — from API design
+                            and model integration to the interface people use.
                         </p>
 
                         <div className="hero-cta">
                             <Link href="/projects" className="btn btn-primary btn-lg">
-                                View work <ArrowRight className="arrow" size={16} />
+                                View my work <ArrowRight className="arrow" size={16} />
                             </Link>
-                            <Link href="/resume" className="hero-text-link">
-                                Resume
+                            <Link href={site.resumePage || '/resume'} className="btn btn-secondary btn-lg">
+                                <FileText size={16} /> Download Resume
                             </Link>
                         </div>
 
                         <div className="hero-socials" aria-label="Social">
                             <a
-                                className="icon-btn"
+                                className="hero-social"
                                 href={site.github.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="GitHub"
                             >
-                                <Github size={18} />
+                                <Github size={18} strokeWidth={1.75} />
+                                <span>GitHub</span>
                             </a>
                             <a
-                                className="icon-btn"
+                                className="hero-social"
                                 href={site.linkedin.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="LinkedIn"
                             >
-                                <Linkedin size={18} />
+                                <Linkedin size={18} strokeWidth={1.75} />
+                                <span>LinkedIn</span>
                             </a>
                             <a
-                                className="icon-btn"
+                                className="hero-social"
                                 href={gmailComposeUrl()}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="Email"
                             >
-                                <Mail size={18} />
+                                <Mail size={18} strokeWidth={1.75} />
+                                <span>Email</span>
                             </a>
                         </div>
                     </div>
 
-                    <Reveal className="hero-visual" delay={0.06}>
+                    <Reveal delay={0.06} className="hero-aside-wrap">
                         <HeroAside />
                     </Reveal>
                 </div>
+
             </section>
 
-            <section className="section">
+            <section className="section" id="work">
                 <div className="container">
-                    <div className="section-head section-head--plain">
-                        <h2 className="h-section">Selected work</h2>
-                        <p className="section-head__description">
-                            A few projects I&apos;ve designed and shipped.
-                        </p>
+                    <div className="section-head section-head--featured">
+                        <div>
+                            <span className="eyebrow">Featured Projects</span>
+                            <h2 className="h-section">Selected work</h2>
+                        </div>
+                        <Link href="/projects" className="section-head__link">
+                            View all projects <ArrowRight className="arrow" size={14} />
+                        </Link>
                     </div>
 
-                    <div className="page-stack page-stack--home">
+                    <div className="feature-cards">
                         {featured.map((project, i) => (
                             <Reveal key={project.slug} delay={i * 0.04}>
-                                <article className={`showcase ${i % 2 === 1 ? 'reverse' : ''}`}>
+                                <article className="feature-card">
                                     <Link
                                         href={`/projects/${project.slug}`}
-                                        className="showcase-media"
+                                        className="feature-card__media"
                                         aria-label={`Open ${project.title}`}
                                     >
-                                        <span className="showcase-image">
-                                            <SmartImage
-                                                src={project.image}
-                                                alt={`${project.title} screenshot`}
-                                                monogram={project.title}
-                                            />
-                                        </span>
+                                        <SmartImage
+                                            src={project.image}
+                                            alt={`${project.title} screenshot`}
+                                            monogram={project.title}
+                                            fit="cover"
+                                            sizes="(max-width: 900px) 100vw, 33vw"
+                                            priority={i === 0}
+                                        />
                                     </Link>
-
-                                    <div className="showcase-body">
-                                        <span className="showcase-cat">
-                                            {project.category} · {project.year}
-                                        </span>
-                                        <h3 className="showcase-title">
-                                            <Link href={`/projects/${project.slug}`}>
-                                                {project.title}
+                                    <div className="feature-card__body">
+                                        <div className="feature-card__row">
+                                            <h3 className="feature-card__title">
+                                                <Link href={`/projects/${project.slug}`}>
+                                                    {project.title}
+                                                </Link>
+                                            </h3>
+                                            <Link
+                                                href={`/projects/${project.slug}`}
+                                                className="feature-card__arrow"
+                                                aria-label={`${project.title} case study`}
+                                            >
+                                                <ArrowUpRight size={18} strokeWidth={1.75} />
                                             </Link>
-                                        </h3>
-                                        <p className="showcase-desc">
-                                            {project.description}
-                                        </p>
-                                        <div className="showcase-cta">
-                                            <Link href={`/projects/${project.slug}`} className="link-underline">
-                                                Case study <ArrowRight className="arrow" size={14} />
-                                            </Link>
-                                            {project.github && (
-                                                <a
-                                                    href={project.github}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="showcase-code"
-                                                >
-                                                    <Github size={14} /> Code
-                                                </a>
-                                            )}
                                         </div>
+                                        <p className="feature-card__desc">{project.description}</p>
                                     </div>
                                 </article>
                             </Reveal>
                         ))}
-                    </div>
-
-                    <div className="mt-section-sm">
-                        <Link href="/projects" className="link-underline">
-                            All projects <ArrowRight className="arrow" size={14} />
-                        </Link>
                     </div>
                 </div>
             </section>
@@ -154,6 +144,9 @@ export default function Home() {
                 <div className="container">
                     <div className="section-head section-head--plain">
                         <h2 className="h-section">Technologies</h2>
+                        <p className="section-head__description">
+                            Tools I use across product interfaces, APIs, and AI systems.
+                        </p>
                     </div>
                     <TechTabs />
                 </div>
@@ -163,6 +156,9 @@ export default function Home() {
                 <div className="container">
                     <div className="section-head section-head--plain">
                         <h2 className="h-section">Experience</h2>
+                        <p className="section-head__description">
+                            Full-time product work alongside selected contract and freelance engagements.
+                        </p>
                     </div>
 
                     <div className="exp-preview">
@@ -170,7 +166,13 @@ export default function Home() {
                             <div key={exp.company + exp.role} className="exp-preview-row">
                                 <div>
                                     <div className="exp-preview-role">{exp.role}</div>
-                                    <div className="exp-preview-co">{exp.company}</div>
+                                    <div className="exp-preview-co">
+                                        {exp.company}
+                                        {exp.engagement ? ` · ${exp.engagement}` : ''}
+                                    </div>
+                                    {exp.details?.[0] && (
+                                        <p className="exp-preview-note">{exp.details[0]}</p>
+                                    )}
                                 </div>
                                 <div className="exp-preview-period">{exp.period}</div>
                             </div>
@@ -192,7 +194,7 @@ export default function Home() {
                             <h2>Open to full-time roles and contract work</h2>
                             <p>Building an AI product or hiring an engineer? Let&apos;s talk.</p>
                         </div>
-                        <Link href="/contact" className="link-underline">
+                        <Link href="/contact" className="btn btn-primary">
                             Get in touch <ArrowRight className="arrow" size={14} />
                         </Link>
                     </div>

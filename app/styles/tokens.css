@@ -1,30 +1,38 @@
 /* ============================================================
-   DESIGN TOKENS — warm editorial studio
+   DESIGN TOKENS — premium editorial (cream + burgundy accent)
    ============================================================ */
 
 :root {
-  --color-fg: #1a1612;
-  --color-fg-muted: #5e574d;
-  --color-fg-subtle: #8a8276;
+  --color-fg: #1a1714;
+  --color-fg-muted: #5c574f;
+  --color-fg-subtle: #8a847a;
 
-  --color-bg: #f3eee4;
-  --color-bg-subtle: #eae2d4;
-  --color-bg-muted: #e3d9c8;
-  --color-bg-elevated: #faf6ee;
-  --color-ink: #161310;
+  --color-bg: #f5f0e7;
+  --color-bg-subtle: #efe9dc;
+  --color-bg-muted: #e6dfd0;
+  --color-bg-elevated: #fffdf9;
+  --color-ink: #1a1714;
 
-  --color-accent: #1a1612;
+  /* Primary actions stay near-black; burgundy is a restrained signal */
+  --color-accent: #1a1714;
   --color-accent-hover: #000000;
-  --color-accent-soft: rgba(26, 22, 18, 0.08);
-  --color-accent-ring: rgba(26, 22, 18, 0.16);
-  --color-accent-on: #f3eee4;
+  --color-accent-soft: rgba(26, 23, 20, 0.08);
+  --color-accent-ring: rgba(26, 23, 20, 0.16);
+  --color-accent-on: #f5f0e7;
+
+  --color-brand: #7d0c0c;
+  --color-brand-soft: rgba(125, 12, 12, 0.12);
+  --color-brand-glow: rgba(125, 12, 12, 0.22);
+  --color-burgundy: var(--color-brand);
+  --color-burgundy-soft: var(--color-brand-soft);
+  --color-burgundy-glow: var(--color-brand-glow);
 
   --color-success: #2f6b4f;
   --color-success-soft: rgba(47, 107, 79, 0.14);
 
-  --color-border: rgba(26, 22, 18, 0.12);
-  --color-border-strong: rgba(26, 22, 18, 0.22);
-  --color-hover: rgba(26, 22, 18, 0.05);
+  --color-border: rgba(26, 23, 20, 0.12);
+  --color-border-strong: rgba(26, 23, 20, 0.22);
+  --color-hover: rgba(26, 23, 20, 0.045);
 
   --color-primary: var(--color-fg);
   --color-secondary: var(--color-fg-muted);
@@ -38,18 +46,19 @@
   --border-medium: var(--color-border-strong);
   --accent: var(--color-accent);
 
-  --shadow-xs: 0 1px 2px rgba(22, 19, 16, 0.04);
-  --shadow-sm: 0 4px 14px rgba(22, 19, 16, 0.06);
-  --shadow-md: 0 16px 40px rgba(22, 19, 16, 0.1);
-  --shadow-lg: 0 28px 70px rgba(22, 19, 16, 0.14);
-  --shadow-nav: 0 10px 30px rgba(22, 19, 16, 0.08);
+  --shadow-xs: 0 1px 2px rgba(26, 23, 20, 0.04);
+  --shadow-sm: 0 4px 16px rgba(26, 23, 20, 0.06);
+  --shadow-md: 0 14px 36px rgba(26, 23, 20, 0.09);
+  --shadow-lg: 0 24px 60px rgba(26, 23, 20, 0.12);
+  --shadow-nav: 0 10px 32px rgba(26, 23, 20, 0.1);
+  --shadow-dock: 0 12px 40px rgba(26, 23, 20, 0.12), 0 2px 8px rgba(26, 23, 20, 0.04);
   --shadow-glow: none;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-2xl: 36px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
   --radius-full: 999px;
 
   --space-1: 4px;
@@ -63,20 +72,24 @@
   --space-9: 96px;
   --space-10: 128px;
 
-  --content-width: 1180px;
-  --content-narrow: 860px;
+  --content-width: 1120px;
+  --content-narrow: 820px;
   --content-reading: 640px;
-  --nav-height: 64px;
-  --nav-height-compact: 64px;
-  --nav-float-gap: 0px;
-  --nav-top-offset: calc(var(--nav-height) + var(--space-7));
-  --gutter: 28px;
+  --nav-height: 56px;
+  --nav-height-compact: 52px;
+  --nav-float-gap: 16px;
+  --dock-height: 52px;
+  --dock-bottom-gap: 18px;
+  /* Desktop: top floating dock in header; no bottom dock reserve */
+  --nav-top-offset: calc(var(--nav-float-gap) + var(--nav-height) + var(--space-5));
+  --dock-space: 0px;
+  --gutter: 24px;
   --section-padding: var(--space-9);
 
-  --font-size-display: clamp(2.75rem, 6vw, 4.5rem);
-  --font-size-h1: clamp(2.1rem, 4.4vw, 3rem);
-  --font-size-h2: clamp(1.65rem, 3.2vw, 2.25rem);
-  --font-size-h3: clamp(1.125rem, 2vw, 1.4rem);
+  --font-size-display: clamp(2.6rem, 5.5vw, 4.25rem);
+  --font-size-h1: clamp(2rem, 4vw, 2.85rem);
+  --font-size-h2: clamp(1.55rem, 3vw, 2.1rem);
+  --font-size-h3: clamp(1.1rem, 1.8vw, 1.35rem);
   --font-size-body: 1.03125rem;
   --font-size-body-lg: 1.125rem;
   --font-size-label: 0.75rem;

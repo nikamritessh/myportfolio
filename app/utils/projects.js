@@ -1,5 +1,13 @@
 import { projects } from '../data';
 
+/** Only these files exist under public/projects — used for listed work. */
+const PROJECT_IMAGES = new Set([
+    '/projects/outcallerai.png',
+    '/projects/omni.png',
+    '/projects/widget.png',
+    '/projects/iot.png',
+]);
+
 export const slugify = (str) =>
     str
         .toLowerCase()
@@ -12,7 +20,9 @@ export const getAllProjects = () =>
     projects.map((p) => ({ ...p, slug: slugify(p.title) }));
 
 export const getProjectsWithSlugs = () =>
-    getAllProjects().filter((p) => p.listed !== false);
+    getAllProjects().filter(
+        (p) => p.listed !== false && PROJECT_IMAGES.has(p.image)
+    );
 
 export const getProjectBySlug = (slug) => {
     const all = getProjectsWithSlugs();

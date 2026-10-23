@@ -87,12 +87,8 @@
   margin-bottom: var(--space-4);
 }
 
-.contact-hero .status-badge {
-  margin: 0;
-}
-
 .contact-hero .display {
-  margin-top: var(--space-5);
+  margin-top: 0;
 }
 
 .contact-hero .body-lg {
@@ -215,7 +211,7 @@
   gap: var(--space-2);
   padding: 0 var(--space-5);
   height: 44px;
-  border-radius: 6px;
+  border-radius: var(--radius-full);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -406,17 +402,17 @@
   background: var(--color-bg-elevated);
   font-size: var(--font-size-label);
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--text-secondary);
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-success);
-  box-shadow: 0 0 0 3px var(--color-success-soft);
+  background: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-soft);
   position: relative;
   flex-shrink: 0;
 }
@@ -426,7 +422,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--color-success);
+  background: var(--color-brand);
   animation: ds-ping 2s var(--ease-out) infinite;
 }
 
@@ -738,8 +734,8 @@
 
 /* —— Icon button —— */
 .icon-btn {
-  width: 42px;
-  height: 42px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -748,6 +744,11 @@
   background: var(--color-bg-elevated);
   color: var(--text-secondary);
   transition: all var(--duration-base) var(--ease);
+}
+
+.icon-btn svg {
+  width: 28px;
+  height: 28px;
 }
 
 .icon-btn:hover {

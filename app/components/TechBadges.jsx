@@ -50,8 +50,8 @@ function BadgeIcon({ tag }) {
         alt=""
         aria-hidden="true"
         loading="lazy"
-        width={20}
-        height={20}
+        width={28}
+        height={28}
         className="tech-badge__img"
         onError={() => setFailed(true)}
       />
