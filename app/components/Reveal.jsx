@@ -49,9 +49,9 @@ export default function Reveal({ children, delay = 0, className, as = 'div' }) {
             className={className}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: '0px 0px -8% 0px', amount: 0.2 }}
+            viewport={{ once: true, margin: '0px 0px -6% 0px', amount: 0.15 }}
             variants={variants}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1], delay }}
         >
             {children}
         </MotionTag>

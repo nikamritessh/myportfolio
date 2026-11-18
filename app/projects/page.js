@@ -11,7 +11,7 @@ export default function ProjectsPage() {
     const projects = getProjectsWithSlugs();
 
     return (
-        <section className="container page-top">
+        <section className="container-narrow page-top">
             <ProjectsGallery projects={projects} />
         </section>
     );

@@ -9,31 +9,36 @@ export const metadata = {
 
 export default function ExperiencePage() {
     return (
-        <section className="container experience-page page-top">
-            <h1 className="display experience-page__title">Experience</h1>
+        <section className="container-narrow page-top">
+            <Reveal className="clean-section-head">
+                <div>
+                    <h1 className="clean-section-title">Experience</h1>
+                    <p className="clean-section-desc">Engineering roles, client contracts, and full-stack software development.</p>
+                </div>
+            </Reveal>
 
-            <div className="exp-list">
+            <div className="clean-exp-list mt-6">
                 {experiences.map((exp, i) => {
                     const duration = formatDuration(calculateDuration(exp.startDate, exp.endDate));
-                    const isCurrent = !exp.endDate;
                     return (
                         <Reveal key={exp.company + i} delay={i * 0.04}>
-                            <article className={`exp-item ${isCurrent ? 'is-current' : ''}`}>
-                                <div className="exp-item__meta">
-                                    <span className="exp-item__period">{exp.period}</span>
-                                    <span className="exp-item__duration">{duration}</span>
+                            <article className="clean-exp-row">
+                                <div className="clean-exp-row__meta">
+                                    <span className="clean-exp-row__period">{exp.period}</span>
+                                    <span className="clean-exp-row__co">{exp.company}</span>
+                                    <span className="text-muted text-xs mt-1">{duration}</span>
                                 </div>
-                                <h2 className="exp-item__role">{exp.role}</h2>
-                                <p className="exp-item__company">
-                                    {exp.company}
-                                    {exp.engagement ? ` · ${exp.engagement}` : ''}
-                                </p>
-                                <p className="exp-item__desc">{exp.description}</p>
-                                <ul className="exp-item__points">
-                                    {exp.details.map((d) => (
-                                        <li key={d}>{d}</li>
-                                    ))}
-                                </ul>
+                                <div className="clean-exp-row__main">
+                                    <h2 className="clean-exp-row__role">{exp.role}</h2>
+                                    <p className="clean-exp-row__desc">{exp.description}</p>
+                                    {exp.details?.length > 0 && (
+                                        <ul className="mt-3 space-y-1 text-xs text-secondary list-disc list-inside">
+                                            {exp.details.map((d) => (
+                                                <li key={d}>{d}</li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
                             </article>
                         </Reveal>
                     );

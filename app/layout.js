@@ -1,22 +1,19 @@
 import './globals.css';
 import './mobile.css';
-import { Fraunces, Outfit } from 'next/font/google';
-import { Agentation } from 'agentation';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import SiteChrome from './components/SiteChrome';
+import AgentationDev from './components/AgentationDev';
 
-const sans = Outfit({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-sans',
 });
 
-const serif = Fraunces({
+const mono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-serif',
+  variable: '--font-mono',
 });
 
 export const metadata = {
@@ -26,7 +23,7 @@ export const metadata = {
     template: '%s — Ritesh Nikam',
   },
   description:
-    'Full Stack AI Engineer building production-ready AI products with LLMs, Voice AI, automation, FastAPI, and Next.js. Available for full-time opportunities.',
+    'Full Stack AI Engineer building production-ready AI products with LLMs, Voice AI, automation, FastAPI, and Next.js.',
   keywords: [
     'Ritesh Nikam',
     'Full Stack Developer',
@@ -62,7 +59,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#f5f0e7',
+  themeColor: '#fafafa',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -70,15 +67,13 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#f5f0e7" />
+        <meta name="theme-color" content="#fafafa" />
       </head>
       <body suppressHydrationWarning>
         <SiteChrome>{children}</SiteChrome>
-        <div className="agentation-root">
-          <Agentation />
-        </div>
+        <AgentationDev />
       </body>
     </html>
   );

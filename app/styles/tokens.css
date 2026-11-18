@@ -1,38 +1,30 @@
 /* ============================================================
-   DESIGN TOKENS — premium editorial (cream + burgundy accent)
+   DESIGN TOKENS — Refined Minimalist Engineering Studio
    ============================================================ */
 
 :root {
-  --color-fg: #1a1714;
-  --color-fg-muted: #5c574f;
-  --color-fg-subtle: #8a847a;
+  --color-fg: #111113;
+  --color-fg-muted: #52525b;
+  --color-fg-subtle: #71717a;
 
-  --color-bg: #f5f0e7;
-  --color-bg-subtle: #efe9dc;
-  --color-bg-muted: #e6dfd0;
-  --color-bg-elevated: #fffdf9;
-  --color-ink: #1a1714;
+  --color-bg: #fafafa;
+  --color-bg-subtle: #f4f4f5;
+  --color-bg-muted: #e4e4e7;
+  --color-bg-elevated: #ffffff;
+  --color-ink: #111113;
 
-  /* Primary actions stay near-black; burgundy is a restrained signal */
-  --color-accent: #1a1714;
-  --color-accent-hover: #000000;
-  --color-accent-soft: rgba(26, 23, 20, 0.08);
-  --color-accent-ring: rgba(26, 23, 20, 0.16);
-  --color-accent-on: #f5f0e7;
+  --color-accent: #111113;
+  --color-accent-hover: #18181b;
+  --color-accent-soft: rgba(17, 17, 19, 0.05);
+  --color-accent-ring: rgba(17, 17, 19, 0.12);
+  --color-accent-on: #ffffff;
 
-  --color-brand: #7d0c0c;
-  --color-brand-soft: rgba(125, 12, 12, 0.12);
-  --color-brand-glow: rgba(125, 12, 12, 0.22);
-  --color-burgundy: var(--color-brand);
-  --color-burgundy-soft: var(--color-brand-soft);
-  --color-burgundy-glow: var(--color-brand-glow);
+  --color-success: #16a34a;
+  --color-success-soft: rgba(22, 163, 74, 0.10);
 
-  --color-success: #2f6b4f;
-  --color-success-soft: rgba(47, 107, 79, 0.14);
-
-  --color-border: rgba(26, 23, 20, 0.12);
-  --color-border-strong: rgba(26, 23, 20, 0.22);
-  --color-hover: rgba(26, 23, 20, 0.045);
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-hover: rgba(17, 17, 19, 0.04);
 
   --color-primary: var(--color-fg);
   --color-secondary: var(--color-fg-muted);
@@ -46,19 +38,13 @@
   --border-medium: var(--color-border-strong);
   --accent: var(--color-accent);
 
-  --shadow-xs: 0 1px 2px rgba(26, 23, 20, 0.04);
-  --shadow-sm: 0 4px 16px rgba(26, 23, 20, 0.06);
-  --shadow-md: 0 14px 36px rgba(26, 23, 20, 0.09);
-  --shadow-lg: 0 24px 60px rgba(26, 23, 20, 0.12);
-  --shadow-nav: 0 10px 32px rgba(26, 23, 20, 0.1);
-  --shadow-dock: 0 12px 40px rgba(26, 23, 20, 0.12), 0 2px 8px rgba(26, 23, 20, 0.04);
-  --shadow-glow: none;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.06);
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --radius-full: 999px;
 
   --space-1: 4px;
@@ -69,37 +55,32 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --space-9: 96px;
-  --space-10: 128px;
 
-  --content-width: 1120px;
-  --content-narrow: 820px;
-  --content-reading: 640px;
-  --nav-height: 56px;
-  --nav-height-compact: 52px;
-  --nav-float-gap: 16px;
-  --dock-height: 52px;
-  --dock-bottom-gap: 18px;
-  /* Desktop: top floating dock in header; no bottom dock reserve */
-  --nav-top-offset: calc(var(--nav-float-gap) + var(--nav-height) + var(--space-5));
-  --dock-space: 0px;
-  --gutter: 24px;
-  --section-padding: var(--space-9);
+  --content-width: 980px;
+  --content-narrow: 720px;
+  --content-reading: 620px;
+  --nav-height: 48px;
+  --nav-top-offset: 84px;
+  --gutter: 20px;
+  --section-padding: var(--space-7);
 
-  --font-size-display: clamp(2.6rem, 5.5vw, 4.25rem);
-  --font-size-h1: clamp(2rem, 4vw, 2.85rem);
-  --font-size-h2: clamp(1.55rem, 3vw, 2.1rem);
-  --font-size-h3: clamp(1.1rem, 1.8vw, 1.35rem);
-  --font-size-body: 1.03125rem;
-  --font-size-body-lg: 1.125rem;
+  --font-serif: var(--font-sans);
+  --font-size-display: clamp(1.75rem, 3.2vw, 2.35rem);
+  --font-size-h1: clamp(1.5rem, 2.5vw, 1.85rem);
+  --font-size-h2: clamp(1.2rem, 2vw, 1.45rem);
+  --font-size-h3: 1.0625rem;
+  --font-size-body: 0.9375rem;
+  --font-size-body-lg: 1rem;
   --font-size-label: 0.75rem;
-  --font-size-caption: 0.6875rem;
 
-  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* Custom Easings from emil-design-eng skill */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 140ms;
-  --duration-base: 220ms;
-  --duration-slow: 360ms;
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
 
   color-scheme: light;
 }

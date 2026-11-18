@@ -14,7 +14,7 @@ import { parseResume } from './parseCv';
 export const metadata = {
   title: 'Resume',
   description:
-    'Resume of Ritesh Nikam — Software Engineer, Full Stack Developer, AI & 3D Web Development.',
+    'Resume of Ritesh Nikam — Software Engineer, Full Stack Developer, Voice AI & Cloud Systems.',
 };
 
 const CONTACT_ICONS = {
@@ -95,18 +95,18 @@ export default function ResumePage() {
     { href: '#projects', label: 'Projects' },
     { href: '#skills', label: 'Skills' },
     { href: '#education', label: 'Education' },
-    { href: '#credentials', label: 'Credentials' },
+    { href: '#credentials', label: 'Certifications' },
   ];
 
   return (
-    <section className="container page-top resume-page">
+    <section className="container page-top resume-page pb-16">
       <header className="resume-page-head no-print">
         <div>
           <span className="eyebrow">Document / Curriculum Vitae</span>
           <h1 className="display">Professional resume</h1>
           <p>
             A hiring-ready profile covering production engineering, AI systems,
-            and shipped products. Download the PDF or print any section.
+            and shipped products.
           </p>
         </div>
         <ResumeActions />
@@ -120,6 +120,7 @@ export default function ResumePage() {
         ))}
       </nav>
 
+      {/* Traditional 2-Column Resume Template */}
       <article className="resume-doc">
         <header className="resume-masthead">
           <div className="resume-identity">
@@ -127,7 +128,7 @@ export default function ResumePage() {
               {initials}
             </span>
             <div>
-              <p className="resume-label">Software Engineer</p>
+              <p className="resume-label">Full Stack &amp; AI Engineer</p>
               <h2 className="resume-name">{resume.name}</h2>
               <p className="resume-tagline">{resume.tagline}</p>
               <p className="resume-print-contacts">
@@ -149,6 +150,7 @@ export default function ResumePage() {
         </section>
 
         <div className="resume-body">
+          {/* Left Rail (Contact, Skills, Education, Certifications) */}
           <aside className="resume-rail">
             <section className="resume-block resume-block-contact" aria-labelledby="contact">
               <SectionTitle id="contact">Contact</SectionTitle>
@@ -222,6 +224,7 @@ export default function ResumePage() {
             )}
           </aside>
 
+          {/* Right Main Content (Work Experience & Projects) */}
           <div className="resume-main">
             <section className="resume-block" aria-labelledby="experience">
               <SectionTitle id="experience">Work experience</SectionTitle>

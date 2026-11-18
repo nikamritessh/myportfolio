@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { LayoutGrid, List, Github, ArrowUpRight } from 'lucide-react';
 import SmartImage from './SmartImage';
 import TechBadges from './TechBadges';
@@ -11,6 +12,7 @@ function isExternalLink(url) {
 }
 
 export default function ProjectsGallery({ projects }) {
+  const router = useRouter();
   const [view, setView] = useState('list');
   const [hovered, setHovered] = useState(null);
   const [previewBox, setPreviewBox] = useState({ width: 0, height: 0, top: 0 });
@@ -52,6 +54,10 @@ export default function ProjectsGallery({ projects }) {
       window.removeEventListener('resize', sync);
     };
   }, [hovered]);
+
+  const handleProjectClick = (slug) => {
+    router.push(`/projects/${slug}`);
+  };
 
   return (
     <div className="work-gallery">
@@ -103,6 +109,8 @@ export default function ProjectsGallery({ projects }) {
                       else delete itemRefs.current[project.slug];
                     }}
                     className={`work-list__item ${active ? 'is-active' : ''}`}
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => handleProjectClick(project.slug)}
                     onMouseEnter={() => setHovered(project.slug)}
                     onFocusCapture={() => setHovered(project.slug)}
                     onBlurCapture={(event) => {
@@ -111,8 +119,7 @@ export default function ProjectsGallery({ projects }) {
                       }
                     }}
                   >
-                    <Link
-                      href={`/projects/${project.slug}`}
+                    <div
                       className="work-list__mobile-media"
                       tabIndex={-1}
                       aria-hidden="true"
@@ -124,11 +131,18 @@ export default function ProjectsGallery({ projects }) {
                         sizes="100vw"
                         fit="contain"
                       />
-                    </Link>
+                    </div>
+
                     <div className="work-list__top">
-                      <Link href={`/projects/${project.slug}`} className="work-list__title">
-                        {project.title}
-                      </Link>
+                      <h2 className="work-list__title">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {project.title}
+                        </Link>
+                      </h2>
+
                       <div className="work-list__actions">
                         {project.github && (
                           <a
@@ -137,6 +151,7 @@ export default function ProjectsGallery({ projects }) {
                             rel="noopener noreferrer"
                             aria-label={`${project.title} on GitHub`}
                             className="work-list__icon"
+                            onClick={(e) => e.stopPropagation()}
                           >
                             <Github size={18} strokeWidth={1.75} />
                           </a>
@@ -148,6 +163,7 @@ export default function ProjectsGallery({ projects }) {
                             rel="noopener noreferrer"
                             aria-label={`Open ${project.title} link`}
                             className="work-list__icon"
+                            onClick={(e) => e.stopPropagation()}
                           >
                             <ArrowUpRight size={18} strokeWidth={1.75} />
                           </a>
@@ -156,12 +172,14 @@ export default function ProjectsGallery({ projects }) {
                             href={`/projects/${project.slug}`}
                             aria-label={`${project.title} case study`}
                             className="work-list__icon"
+                            onClick={(e) => e.stopPropagation()}
                           >
                             <ArrowUpRight size={18} strokeWidth={1.75} />
                           </Link>
                         )}
                       </div>
                     </div>
+
                     <p className="work-list__desc">{project.description}</p>
                     {project.highlight && (
                       <p className="work-list__highlight">{project.highlight}</p>
@@ -205,12 +223,13 @@ export default function ProjectsGallery({ projects }) {
           {projects.map((project) => {
             const external = isExternalLink(project.link);
             return (
-              <article key={project.slug} className="work-card">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="work-card__media"
-                  aria-label={`${project.title} case study`}
-                >
+              <article
+                key={project.slug}
+                className="work-card"
+                style={{ cursor: 'pointer' }}
+                onClick={() => handleProjectClick(project.slug)}
+              >
+                <div className="work-card__media">
                   <SmartImage
                     src={project.image}
                     alt={`${project.title} screenshot`}
@@ -218,11 +237,16 @@ export default function ProjectsGallery({ projects }) {
                     sizes="(max-width: 900px) 100vw, 40vw"
                     fit="contain"
                   />
-                </Link>
+                </div>
                 <div className="work-card__body">
                   <div className="work-card__top">
                     <h2 className="work-card__title">
-                      <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {project.title}
+                      </Link>
                     </h2>
                     <div className="work-list__actions">
                       {project.github && (
@@ -232,6 +256,7 @@ export default function ProjectsGallery({ projects }) {
                           rel="noopener noreferrer"
                           aria-label={`${project.title} on GitHub`}
                           className="work-list__icon"
+                          onClick={(e) => e.stopPropagation()}
                         >
                           <Github size={18} strokeWidth={1.75} />
                         </a>
@@ -243,6 +268,7 @@ export default function ProjectsGallery({ projects }) {
                           rel="noopener noreferrer"
                           aria-label={`Open ${project.title} link`}
                           className="work-list__icon"
+                          onClick={(e) => e.stopPropagation()}
                         >
                           <ArrowUpRight size={18} strokeWidth={1.75} />
                         </a>
@@ -251,6 +277,7 @@ export default function ProjectsGallery({ projects }) {
                           href={`/projects/${project.slug}`}
                           aria-label={`${project.title} case study`}
                           className="work-list__icon"
+                          onClick={(e) => e.stopPropagation()}
                         >
                           <ArrowUpRight size={18} strokeWidth={1.75} />
                         </Link>
