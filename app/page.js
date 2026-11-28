@@ -10,7 +10,7 @@ const site = {
     title: 'Ritesh Nikam',
     role: 'Full Stack & AI Engineer',
     bio: 'Full-stack software engineer building high-performance web applications, API backends, and production AI systems.',
-    email: 'nikamritesh778@gmail.com',
+    email: 'hello@ritessh.dev',
     github: { label: 'GitHub', url: 'https://github.com/nikamritessh' },
     linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ritessh-nikam' },
 };

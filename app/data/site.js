@@ -5,7 +5,7 @@
 export const site = {
   name: 'Ritesh Nikam',
   title: 'Full Stack AI Engineer',
-  email: 'nikamritesh778@gmail.com',
+  email: 'hello@ritessh.dev',
   phone: '+91 9136788710',
   phoneHref: 'tel:+919136788710',
   location: 'Mumbai, India',
