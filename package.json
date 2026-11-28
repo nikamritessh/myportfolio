@@ -14,6 +14,8 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "typecheck": "pnpm exec tsc --noEmit",
+    "test:contact": "node scripts/test-contact.mjs",
     "generate:images": "node scripts/generate-project-images.mjs"
   },
   "dependencies": {
@@ -26,7 +28,11 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
+    "typescript": "^7.0.2",
     "wrangler": "^4.169.0"
   },
   "packageManager": "pnpm@10.27.0+sha512.72d699da16b1179c14ba9e64dc71c9a40988cbdc65c264cb0e489db7de917f20dcf4d64d8723625f2969ba52d4b7e2a1170682d9ac2a5dcaeaab732b7e16f04a",

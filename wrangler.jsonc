@@ -18,6 +18,13 @@
   "images": {
     "binding": "IMAGES"
   },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "nikamritesh778@gmail.com",
+      "allowed_sender_addresses": ["hello@ritessh.dev"]
+    }
+  ],
   "routes": [
     { "pattern": "ritessh.dev", "custom_domain": true },
     { "pattern": "www.ritessh.dev", "custom_domain": true }

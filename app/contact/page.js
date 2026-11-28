@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
     Mail,
     Github,
@@ -8,47 +8,106 @@ import {
     FileText,
     ArrowUpRight,
     Check,
+    LoaderCircle,
 } from 'lucide-react';
 import Link from 'next/link';
 import Reveal from '../components/Reveal';
 import { Select } from '../components/ui';
 import { site, gmailComposeUrl } from '../data/site';
+import {
+    BUDGET_VALUES,
+    PROJECT_TYPE_VALUES,
+} from '../utils/contactValidation';
 
-const PROJECT_TYPES = [
-    { value: 'AI Product / Agent', label: 'AI Product / Agent' },
-    { value: 'Full Stack Web App', label: 'Full Stack Web App' },
-    { value: 'API & Automation', label: 'API & Automation' },
-    { value: 'Full-time Engineering Role', label: 'Full-time Engineering Role' },
-    { value: 'Other', label: 'Other' },
-];
+const PROJECT_TYPES = PROJECT_TYPE_VALUES.map((value) => ({ value, label: value }));
 
-const BUDGET_OPTIONS = [
-    { value: '', label: 'Select budget range' },
-    { value: 'Under $1k', label: 'Under $1k' },
-    { value: '$1k – $5k', label: '$1k – $5k' },
-    { value: '$5k – $15k', label: '$5k – $15k' },
-    { value: '$15k+', label: '$15k+' },
-    { value: 'Full-time Salary', label: 'Full-time Salary' },
-];
+const BUDGET_OPTIONS = BUDGET_VALUES.map((value) => ({
+    value,
+    label: value || 'Select budget range',
+}));
+
+const INITIAL_FORM = {
+    name: '',
+    email: '',
+    projectType: 'AI Product / Agent',
+    budget: '',
+    message: '',
+    company_url: '',
+};
 
 export default function ContactPage() {
-    const [form, setForm] = useState({
-        name: '',
-        email: '',
-        projectType: 'AI Product / Agent',
-        budget: '',
-        message: '',
-    });
+    const [form, setForm] = useState(INITIAL_FORM);
+    const [status, setStatus] = useState('idle'); // idle | loading | success | local | error
+    const [feedback, setFeedback] = useState('');
+    const startedAtRef = useRef(Date.now());
+    const inFlightRef = useRef(false);
+
+    useEffect(() => {
+        startedAtRef.current = Date.now();
+    }, []);
 
     const setField = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
     const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-    const onSubmit = (e) => {
+    const busy = status === 'loading';
+    const locked = busy || status === 'success';
+
+    const onSubmit = async (e) => {
         e.preventDefault();
-        const subject = `Inquiry from ${form.name || 'website'}`;
-        const body =
-            `Name: ${form.name}\nEmail: ${form.email}\nProject Type: ${form.projectType}\nBudget: ${form.budget}\n\nMessage:\n${form.message}`;
-        window.open(gmailComposeUrl({ subject, body }), '_blank', 'noopener,noreferrer');
+        if (inFlightRef.current || locked) return;
+
+        inFlightRef.current = true;
+        setStatus('loading');
+        setFeedback('');
+
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: form.name,
+                    email: form.email,
+                    projectType: form.projectType,
+                    budget: form.budget,
+                    message: form.message,
+                    company_url: form.company_url,
+                    startedAt: startedAtRef.current,
+                }),
+            });
+
+            let data = null;
+            try {
+                data = await res.json();
+            } catch {
+                data = null;
+            }
+
+            if (!res.ok || !data?.ok) {
+                setStatus('error');
+                setFeedback(data?.error || 'Unable to send your message. Please try again.');
+                return;
+            }
+
+            if (data.delivered === true) {
+                setStatus('success');
+                setFeedback('Message sent. I typically reply within 24 hours.');
+                setForm(INITIAL_FORM);
+                startedAtRef.current = Date.now();
+                return;
+            }
+
+            // Local / simulated path — never claim production delivery.
+            setStatus('local');
+            setFeedback(
+                data.error ||
+                    'Message validated locally. Email delivery is only confirmed after production deployment.',
+            );
+        } catch {
+            setStatus('error');
+            setFeedback('Unable to send your message. Please try again.');
+        } finally {
+            inFlightRef.current = false;
+        }
     };
 
     return (
@@ -123,10 +182,34 @@ export default function ContactPage() {
 
             {/* Contact Form */}
             <Reveal delay={0.05}>
-                <form className="form" onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <form className="form" onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }} noValidate>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '4px' }}>
                         Send a Direct Message
                     </h2>
+
+                    {/* Honeypot — hidden from users */}
+                    <div
+                        aria-hidden="true"
+                        style={{
+                            position: 'absolute',
+                            left: '-10000px',
+                            top: 'auto',
+                            width: '1px',
+                            height: '1px',
+                            overflow: 'hidden',
+                        }}
+                    >
+                        <label htmlFor="company_url">Company website</label>
+                        <input
+                            id="company_url"
+                            name="company_url"
+                            type="text"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={form.company_url}
+                            onChange={update('company_url')}
+                        />
+                    </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
                         <div className="field">
@@ -138,6 +221,9 @@ export default function ContactPage() {
                                 value={form.name}
                                 onChange={update('name')}
                                 required
+                                maxLength={100}
+                                disabled={locked}
+                                autoComplete="name"
                             />
                         </div>
                         <div className="field">
@@ -150,6 +236,9 @@ export default function ContactPage() {
                                 value={form.email}
                                 onChange={update('email')}
                                 required
+                                maxLength={254}
+                                disabled={locked}
+                                autoComplete="email"
                             />
                         </div>
                     </div>
@@ -162,6 +251,7 @@ export default function ContactPage() {
                                 value={form.projectType}
                                 onChange={setField('projectType')}
                                 options={PROJECT_TYPES}
+                                disabled={locked}
                             />
                         </div>
                         <div className="field">
@@ -171,6 +261,7 @@ export default function ContactPage() {
                                 value={form.budget}
                                 onChange={setField('budget')}
                                 options={BUDGET_OPTIONS}
+                                disabled={locked}
                             />
                         </div>
                     </div>
@@ -185,12 +276,63 @@ export default function ContactPage() {
                             value={form.message}
                             onChange={update('message')}
                             required
+                            maxLength={5000}
+                            disabled={locked}
                         />
                     </div>
 
+                    {feedback ? (
+                        <div
+                            role={status === 'error' ? 'alert' : 'status'}
+                            style={{
+                                padding: '12px 14px',
+                                borderRadius: 'var(--radius-md)',
+                                border: '1px solid var(--border-subtle)',
+                                background:
+                                    status === 'success'
+                                        ? 'var(--color-success-soft)'
+                                        : status === 'error'
+                                          ? 'rgba(220, 38, 38, 0.08)'
+                                          : 'var(--color-bg-elevated)',
+                                color:
+                                    status === 'success'
+                                        ? 'var(--color-success)'
+                                        : status === 'error'
+                                          ? '#b91c1c'
+                                          : 'var(--text-secondary)',
+                                fontSize: '0.875rem',
+                                lineHeight: 1.5,
+                                display: 'flex',
+                                alignItems: 'flex-start',
+                                gap: '8px',
+                            }}
+                        >
+                            {status === 'success' ? <Check size={16} style={{ marginTop: 2, flexShrink: 0 }} /> : null}
+                            <span>{feedback}</span>
+                        </div>
+                    ) : null}
+
                     <div style={{ marginTop: '8px' }}>
-                        <button type="submit" className="btn btn-primary btn-lg" style={{ width: 'auto' }}>
-                            Send Message <ArrowUpRight size={16} />
+                        <button
+                            type="submit"
+                            className="btn btn-primary btn-lg"
+                            style={{ width: 'auto' }}
+                            disabled={locked}
+                            aria-busy={busy}
+                        >
+                            {busy ? (
+                                <>
+                                    <LoaderCircle size={16} className="spin" /> Sending…
+                                </>
+                            ) : status === 'success' ? (
+                                <>
+                                    Sent <Check size={16} />
+                                </>
+                            ) : (
+                                <>
+                                    Send Message <ArrowUpRight size={16} />
+                                </>
+                            )}
                         </button>
                     </div>
                 </form>

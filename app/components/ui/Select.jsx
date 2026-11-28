@@ -9,6 +9,7 @@ export default function Select({
     onChange,
     options,
     placeholder = 'Select an option',
+    disabled = false,
 }) {
     const [open, setOpen] = useState(false);
     const [focusIndex, setFocusIndex] = useState(-1);
@@ -79,8 +80,15 @@ export default function Select({
                 aria-haspopup="listbox"
                 aria-expanded={open}
                 aria-controls={listId}
-                onClick={() => setOpen((current) => !current)}
-                onKeyDown={onTriggerKeyDown}
+                disabled={disabled}
+                onClick={() => {
+                    if (disabled) return;
+                    setOpen((current) => !current);
+                }}
+                onKeyDown={(event) => {
+                    if (disabled) return;
+                    onTriggerKeyDown(event);
+                }}
             >
                 <span className="custom-select__value">{displayLabel}</span>
                 <ChevronDown size={14} className="custom-select__chevron" aria-hidden="true" />
