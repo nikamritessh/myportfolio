@@ -10,7 +10,7 @@ export const site = {
   phoneHref: 'tel:+919136788710',
   location: 'Mumbai, India',
   timezone: 'IST (UTC+5:30)',
-  url: 'https://riteshnikam.dev',
+  url: 'https://ritessh.dev',
   photo: '/pic/ritesh-nikam.jpeg',
   github: {
     url: 'https://github.com/nikamritessh',

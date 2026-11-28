@@ -17,7 +17,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL('https://riteshnikam.dev'),
+  metadataBase: new URL('https://ritessh.dev'),
   title: {
     default: 'Ritesh Nikam — Full Stack AI Engineer',
     template: '%s — Ritesh Nikam',
