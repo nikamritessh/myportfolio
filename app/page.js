@@ -21,6 +21,14 @@ function gmailComposeUrl() {
 
 const recentRoles = [
     {
+        company: 'Elvaro Technologies',
+        role: 'Founder',
+        period: '2026 — Present',
+        desc: 'Building practical software products, AI solutions, automation, and focused client systems for real businesses.',
+        logo: '/brand/elvaro-logo.avif',
+        url: 'https://elvarotechnologies.com',
+    },
+    {
         company: 'Freelance / Consultant',
         role: 'Full Stack & AI Lead',
         period: '2024 — Present',
@@ -55,6 +63,14 @@ export default function Home() {
                         </h1>
 
                         <p className="clean-hero__role">{site.role}</p>
+
+                        <div className="clean-hero__company">
+                            <span>Founder</span>
+                            <span className="clean-hero__company-separator" aria-hidden="true">·</span>
+                            <a href="https://elvarotechnologies.com" target="_blank" rel="noopener noreferrer">
+                                Elvaro Technologies <ArrowUpRight size={13} />
+                            </a>
+                        </div>
 
                         <p className="clean-hero__bio">
                             {site.bio}
@@ -239,7 +255,20 @@ export default function Home() {
                                     </div>
                                     <div className="clean-exp-row__main">
                                         <h3 className="clean-exp-row__role">{exp.role}</h3>
-                                        <p className="clean-exp-row__company">{exp.company}</p>
+                                        <div className="clean-exp-row__company-line">
+                                            {exp.logo && (
+                                                <a
+                                                    href={exp.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="clean-exp-row__company-logo"
+                                                    aria-label={`Visit ${exp.company}`}
+                                                >
+                                                    <SmartImage src={exp.logo} alt={`${exp.company} logo`} monogram="E" fit="contain" />
+                                                </a>
+                                            )}
+                                            <p className="clean-exp-row__company">{exp.company}</p>
+                                        </div>
                                         <p className="clean-exp-row__desc">{exp.desc}</p>
                                     </div>
                                 </div>

@@ -309,6 +309,35 @@
   margin-bottom: var(--space-4);
 }
 
+.clean-hero__company {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -2px 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.clean-hero__company a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.clean-hero__company a:hover {
+  text-decoration-color: var(--text-primary);
+}
+
+.clean-hero__company-separator {
+  color: var(--color-border-strong);
+}
+
 .clean-hero__bio {
   font-size: 0.9375rem;
   line-height: 1.65;
@@ -701,6 +730,25 @@
 .clean-exp-row__co {
   font-size: 0.78125rem;
   color: var(--text-muted);
+}
+
+.clean-exp-row__company-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clean-exp-row__company-logo {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 18px;
+  flex: 0 0 30px;
+  overflow: hidden;
+}
+
+.clean-exp-row__company-logo .image-frame__media {
+  object-position: center;
 }
 
 .clean-exp-row__role {
