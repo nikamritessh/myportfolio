@@ -161,7 +161,7 @@ export default function ContactPage() {
                     <div className="meta-item">
                         <div className="meta-k">Status</div>
                         <div className="meta-v" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981', display: 'inline-block' }} />
+                            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--color-success)', display: 'inline-block' }} />
                             {site.availability.status}
                         </div>
                     </div>

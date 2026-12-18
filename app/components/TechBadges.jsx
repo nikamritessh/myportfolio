@@ -52,7 +52,7 @@ function BadgeIcon({ tag }) {
         loading="lazy"
         width={28}
         height={28}
-        className="tech-badge__img"
+        className="tech-badge__img tech-badge__img--monochrome"
         onError={() => setFailed(true)}
       />
     );
