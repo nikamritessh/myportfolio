@@ -600,8 +600,8 @@ export const experiences = [
     {
         company: 'Elvaro Technologies',
         role: 'Founder',
-        period: '2026 — Present',
-        startDate: '2026-01-01',
+        period: 'Nov 2025 — Present',
+        startDate: '2025-11-01',
         endDate: null,
         location: 'Mumbai, India',
         engagement: 'Founder',

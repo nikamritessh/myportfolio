@@ -23,7 +23,7 @@ const recentRoles = [
     {
         company: 'Elvaro Technologies',
         role: 'Founder',
-        period: '2026 — Present',
+        period: 'Nov 2025 — Present',
         desc: 'Building practical software products, AI solutions, automation, and focused client systems for real businesses.',
         logo: '/brand/elvaro-logo.avif',
         url: 'https://elvarotechnologies.com',

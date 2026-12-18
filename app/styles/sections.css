@@ -740,8 +740,9 @@
 
 .clean-exp-row__company-link {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   color: inherit;
   text-decoration: none;
 }
@@ -749,9 +750,9 @@
 .clean-exp-row__company-logo {
   position: relative;
   display: block;
-  width: 108px;
-  height: 34px;
-  flex: 0 0 108px;
+  width: 132px;
+  height: 42px;
+  flex: 0 0 132px;
   overflow: hidden;
 }
 
