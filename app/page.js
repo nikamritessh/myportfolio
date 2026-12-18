@@ -35,7 +35,7 @@ const recentRoles = [
         desc: 'Delivering end-to-end voice AI agents, Next.js web applications, and LLM orchestration layers for clients.',
     },
     {
-        company: 'OutCallerAI',
+        company: 'Singularity Technologies',
         role: 'Software Engineer',
         period: '2024 — Present',
         desc: 'Architected live call orchestration, voice synthesis, and campaign dashboards with FastAPI and Next.js.',
