@@ -256,18 +256,18 @@ export default function Home() {
                                     <div className="clean-exp-row__main">
                                         <h3 className="clean-exp-row__role">{exp.role}</h3>
                                         <div className="clean-exp-row__company-line">
-                                            {exp.logo && (
-                                                <a
-                                                    href={exp.url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="clean-exp-row__company-logo"
-                                                    aria-label={`Visit ${exp.company}`}
-                                                >
-                                                    <SmartImage src={exp.logo} alt={`${exp.company} logo`} monogram="E" fit="contain" />
+                                            {exp.url ? (
+                                                <a className="clean-exp-row__company-link" href={exp.url} target="_blank" rel="noopener noreferrer">
+                                                    {exp.logo && (
+                                                        <span className="clean-exp-row__company-logo">
+                                                            <SmartImage src={exp.logo} alt={`${exp.company} logo`} monogram="E" fit="contain" />
+                                                        </span>
+                                                    )}
+                                                    <span className="clean-exp-row__company">{exp.company}</span>
                                                 </a>
+                                            ) : (
+                                                <p className="clean-exp-row__company">{exp.company}</p>
                                             )}
-                                            <p className="clean-exp-row__company">{exp.company}</p>
                                         </div>
                                         <p className="clean-exp-row__desc">{exp.desc}</p>
                                     </div>

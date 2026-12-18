@@ -12,6 +12,7 @@ import {
     FileText,
 } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import SmartImage from '../components/SmartImage';
 import { site } from '../data/site';
 
 export const metadata = {
@@ -57,6 +58,22 @@ export default function AboutPage() {
                             alongside that full-time role.
                         </p>
                     </div>
+                    <a
+                        href="https://elvarotechnologies.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="about-company-card"
+                    >
+                        <span className="about-company-card__logo">
+                            <SmartImage src="/brand/elvaro-logo.avif" alt="Elvaro Technologies logo" monogram="E" fit="contain" />
+                        </span>
+                        <span className="about-company-card__copy">
+                            <span className="eyebrow eyebrow--muted">Founder</span>
+                            <strong>Elvaro Technologies</strong>
+                            <span>Building practical software products, AI solutions, and automation for real businesses.</span>
+                        </span>
+                        <ArrowRight className="about-company-card__arrow" size={18} />
+                    </a>
                     <div className="hero-cta mt-section-sm">
                         <Link href={site.resumePage || '/resume'} className="btn btn-primary">
                             <FileText size={16} /> View Resume

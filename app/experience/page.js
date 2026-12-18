@@ -27,20 +27,14 @@ export default function ExperiencePage() {
                                 <div className="clean-exp-row__meta">
                                     <span className="clean-exp-row__period">{exp.period}</span>
                                     <div className="clean-exp-row__company-line">
-                                        {exp.logo && (
-                                            <a
-                                                href={exp.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="clean-exp-row__company-logo"
-                                                aria-label={`Visit ${exp.company}`}
-                                            >
-                                                <SmartImage src={exp.logo} alt={`${exp.company} logo`} monogram="E" fit="contain" />
-                                            </a>
-                                        )}
                                         {exp.url ? (
-                                            <a className="clean-exp-row__co" href={exp.url} target="_blank" rel="noopener noreferrer">
-                                                {exp.company}
+                                            <a className="clean-exp-row__company-link" href={exp.url} target="_blank" rel="noopener noreferrer">
+                                                {exp.logo && (
+                                                    <span className="clean-exp-row__company-logo">
+                                                        <SmartImage src={exp.logo} alt={`${exp.company} logo`} monogram="E" fit="contain" />
+                                                    </span>
+                                                )}
+                                                <span className="clean-exp-row__co">{exp.company}</span>
                                             </a>
                                         ) : (
                                             <span className="clean-exp-row__co">{exp.company}</span>
