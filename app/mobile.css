@@ -199,7 +199,7 @@
   }
 
   .liquid-dock__item.active {
-    color: var(--color-accent);
+    color: #7D0C0C;
     font-weight: 600;
     padding: 3px 6px;
   }
@@ -1205,7 +1205,7 @@
     font-weight: 700 !important;
     letter-spacing: 0.1em !important;
     text-transform: uppercase !important;
-    color: var(--color-brand, #111113) !important;
+    color: var(--color-brand, #7D0C0C) !important;
     margin-bottom: 12px !important;
     padding-bottom: 6px !important;
     border-bottom: 1px solid var(--color-border) !important;

@@ -19,13 +19,13 @@
   --color-accent-ring: rgba(17, 17, 19, 0.12);
   --color-accent-on: #ffffff;
 
-  --color-success: #52525b;
-  --color-success-soft: rgba(17, 17, 19, 0.08);
+  --color-success: #16a34a;
+  --color-success-soft: rgba(22, 163, 74, 0.10);
 
   /* Neutral brand aliases used by legacy sections. */
-  --color-brand: #111113;
-  --color-brand-soft: rgba(17, 17, 19, 0.06);
-  --color-burgundy: #52525b;
+  --color-brand: #7d0c0c;
+  --color-brand-soft: rgba(125, 12, 12, 0.08);
+  --color-burgundy: #7d0c0c;
 
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;

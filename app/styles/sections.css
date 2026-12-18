@@ -631,7 +631,6 @@
   width: 20px;
   height: 20px;
   object-fit: contain;
-  filter: grayscale(1) contrast(1.08);
 }
 
 .tech-logo__fallback {
@@ -5302,7 +5301,6 @@ a.resume-contact:hover {
   width: 20px;
   height: 20px;
   object-fit: contain;
-  filter: grayscale(1) contrast(1.08);
 }
 
 .tech-badge__fallback {
