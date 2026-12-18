@@ -111,7 +111,7 @@ export default function Home() {
             <section className="section" id="work">
                 <div className="container-narrow">
                     <Reveal className="clean-section-head">
-                        <h2 className="clean-section-title">Featured Work</h2>
+                        <h2 className="clean-section-title">Selected Work</h2>
                         <Link href="/projects" className="link-underline">
                             All Projects ({projects.length}) <ArrowUpRight size={14} />
                         </Link>
