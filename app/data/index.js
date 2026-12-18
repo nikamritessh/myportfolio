@@ -598,6 +598,24 @@ export const projects = [
 
 export const experiences = [
     {
+        company: 'Elvaro Technologies',
+        role: 'Founder',
+        period: '2026 — Present',
+        startDate: '2026-01-01',
+        endDate: null,
+        location: 'Mumbai, India',
+        engagement: 'Founder',
+        type: 'sparkles',
+        description: 'Building practical software products, AI solutions, automation, and focused client systems for real businesses.',
+        details: [
+            'Building and shaping Elvaro Technologies products and client partnerships.',
+            'Working across software products, web development, AI solutions, automation, and UI/UX.',
+        ],
+        tags: ['Founder', 'Software Products', 'AI', 'Automation'],
+        logo: '/brand/elvaro-logo.avif',
+        url: 'https://elvarotechnologies.com',
+    },
+    {
         company: 'Singularity Technologies',
         role: 'Software Engineer (Full-time)',
         period: 'June 2025 — Present',
