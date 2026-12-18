@@ -36,7 +36,7 @@ const recentRoles = [
     },
     {
         company: 'OutCallerAI',
-        role: 'Founder & Full Stack Engineer',
+        role: 'Software Engineer',
         period: '2024 — Present',
         desc: 'Architected live call orchestration, voice synthesis, and campaign dashboards with FastAPI and Next.js.',
     },
