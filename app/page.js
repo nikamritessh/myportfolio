@@ -45,6 +45,11 @@ export default function Home() {
             <section className="section page-top" id="hero">
                 <div className="container-narrow">
                     <Reveal>
+                        <div className="clean-hero__eyebrow">
+                            <span className="clean-hero__eyebrow-line" aria-hidden="true" />
+                            <span>Independent engineer · Mumbai, India</span>
+                        </div>
+
                         <h1 className="clean-hero__title">
                             Ritesh Nikam
                         </h1>
@@ -54,6 +59,15 @@ export default function Home() {
                         <p className="clean-hero__bio">
                             {site.bio}
                         </p>
+
+                        <div className="clean-hero__actions">
+                            <Link href="#work" className="btn btn-primary btn-sm">
+                                View selected work <ArrowRight size={14} />
+                            </Link>
+                            <Link href="/contact" className="btn btn-secondary btn-sm">
+                                Start a conversation <ArrowUpRight size={14} />
+                            </Link>
+                        </div>
 
                         <div className="clean-hero__icon-actions">
                             <a

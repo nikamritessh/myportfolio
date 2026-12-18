@@ -27,12 +27,29 @@
 }
 
 .minimal-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.9375rem;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   text-decoration: none;
+}
+
+.minimal-nav__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
 }
 
 .minimal-nav__links {
@@ -266,6 +283,25 @@
   margin-bottom: 4px;
 }
 
+.clean-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.clean-hero__eyebrow-line {
+  width: 24px;
+  height: 1px;
+  background: var(--color-fg);
+}
+
 .clean-hero__subtitle {
   font-size: 1rem;
   font-weight: 500;
@@ -286,6 +322,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  margin-top: 2px;
 }
 
 .clean-hero__icon-actions {

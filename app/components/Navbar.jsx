@@ -40,7 +40,8 @@ export default function Navbar() {
             <header className={`minimal-nav ${scrolled ? 'is-scrolled' : ''}`}>
                 <div className="container minimal-nav__inner">
                     <Link href="/" className="minimal-nav__brand">
-                        Ritesh Nikam
+                        <span className="minimal-nav__mark" aria-hidden="true">RN</span>
+                        <span className="minimal-nav__brand-name">Ritesh Nikam</span>
                     </Link>
 
                     <nav className="minimal-nav__links" aria-label="Main Navigation">
